@@ -18,5 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Compile validation tool
         run: python -m py_compile tools/validate_project.py
+      - name: Run validator unit tests
+        run: python -m unittest discover -s tests -v
       - name: Validate blank 3D starter
         run: python tools/validate_project.py examples/blank_3d
