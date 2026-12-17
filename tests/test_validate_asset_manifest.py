@@ -1,0 +1,59 @@
+import hashlib
+import json
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from validate_asset_manifest import validate_manifest
+
+
+class AssetManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        (self.root / "models").mkdir()
+        self.glb = b"glTF" + struct.pack("<II", 2, 12)
+        (self.root / "models" / "cube.glb").write_bytes(self.glb)
+        self.asset = {
+            "id": "test_cube",
+            "file": "models/cube.glb",
+            "source_url": "https://example.org/cube",
+            "author": "Test Author",
+            "license_id": "CC0-1.0",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "attribution": "Test Author, CC0-1.0",
+            "redistribution_allowed": True,
+            "sha256": hashlib.sha256(self.glb).hexdigest(),
+        }
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_manifest(self, assets):
+        path = self.root / "manifest.json"
+        path.write_text(json.dumps({"schema_version": 1, "assets": assets}), encoding="utf-8")
+        return path
+
+    def test_empty_manifest_passes(self):
+        self.assertEqual(validate_manifest(self.write_manifest([])), [])
+
+    def test_valid_glb_asset_passes(self):
+        self.assertEqual(validate_manifest(self.write_manifest([self.asset])), [])
+
+    def test_missing_license_metadata_fails(self):
+        asset = dict(self.asset)
+        del asset["license_url"]
+        self.assertTrue(any("license_url" in error for error in validate_manifest(self.write_manifest([asset]))))
+
+    def test_path_traversal_fails(self):
+        asset = dict(self.asset, file="../outside.glb")
+        self.assertTrue(any("inside the assets directory" in error for error in validate_manifest(self.write_manifest([asset]))))
+
+    def test_hash_mismatch_fails(self):
+        asset = dict(self.asset, sha256="0" * 64)
+        self.assertTrue(any("does not match" in error for error in validate_manifest(self.write_manifest([asset]))))
+
+
+if __name__ == "__main__":
+    unittest.main()
