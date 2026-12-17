@@ -26,6 +26,8 @@ func _enter_tree() -> void:
 	_add_action_button("Add Camera", _add_camera)
 	_add_action_button("Add Directional Light", _add_light)
 	_add_action_button("Move Selection +X", _move_selection_x)
+	_add_action_button("Undo", _undo_action)
+	_add_action_button("Redo", _redo_action)
 	_add_action_button("Inspect Selection", _inspect_selection)
 	_add_action_button("Save Scene", _save_scene)
 	_add_action_button("Run Main Scene", _run_main_scene)
@@ -101,12 +103,10 @@ func _add_cube() -> void:
 	cube.name = "NexusCube"
 	cube.mesh = BoxMesh.new()
 	cube.position = Vector3(0, 0.5, 0)
-	root.add_child(cube)
-	cube.owner = root
+	_add_node_with_undo(root, cube, "NEXUS: Add 3D Cube")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(cube)
-	EditorInterface.mark_scene_as_unsaved()
-	status_label.text = "Added a cube to the active scene."
+	status_label.text = "Added a cube. Use Undo to reverse this action."
 
 
 func _add_camera() -> void:
@@ -116,12 +116,10 @@ func _add_camera() -> void:
 	var camera := Camera3D.new()
 	camera.name = "NexusCamera"
 	camera.position = Vector3(0, 3, 8)
-	root.add_child(camera)
-	camera.owner = root
-	camera.look_at(Vector3.ZERO, Vector3.UP)
+	camera.rotation_degrees = Vector3(-20, 0, 0)
+	_add_node_with_undo(root, camera, "NEXUS: Add Camera")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(camera)
-	EditorInterface.mark_scene_as_unsaved()
 	status_label.text = "Added a camera to the active scene."
 
 
@@ -132,24 +130,27 @@ func _add_light() -> void:
 	var light := DirectionalLight3D.new()
 	light.name = "NexusDirectionalLight"
 	light.rotation_degrees = Vector3(-45, -30, 0)
-	root.add_child(light)
-	light.owner = root
+	_add_node_with_undo(root, light, "NEXUS: Add Directional Light")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(light)
-	EditorInterface.mark_scene_as_unsaved()
 	status_label.text = "Added a directional light."
 
 
 func _move_selection_x() -> void:
 	var selected := EditorInterface.get_selection().get_selected_nodes()
+	var undo_redo := get_undo_redo()
 	var changed := false
 	for node in selected:
 		if node is Node3D:
-			(node as Node3D).position.x += 0.5
+			if not changed:
+				undo_redo.create_action("NEXUS: Move selection +X")
 			changed = true
+			var target := (node as Node3D).position + Vector3(0.5, 0, 0)
+			undo_redo.add_do_property(node, "position", target)
+			undo_redo.add_undo_property(node, "position", (node as Node3D).position)
 	if changed:
-		EditorInterface.mark_scene_as_unsaved()
-		status_label.text = "Moved selected 3D object(s) along X."
+		undo_redo.commit_action()
+		status_label.text = "Moved selection. Undo is available."
 	else:
 		status_label.text = "Select a 3D object first."
 
@@ -170,3 +171,39 @@ func _save_scene() -> void:
 func _run_main_scene() -> void:
 	EditorInterface.play_main_scene()
 	status_label.text = "Starting the main scene."
+
+
+func _add_node_with_undo(root: Node3D, node: Node, action_name: String) -> void:
+	var undo_redo := get_undo_redo()
+	undo_redo.create_action(action_name)
+	undo_redo.add_do_method(root, "add_child", node)
+	undo_redo.add_do_method(node, "set_owner", root)
+	undo_redo.add_undo_method(root, "remove_child", node)
+	undo_redo.add_do_reference(node)
+	undo_redo.commit_action()
+
+
+func _undo_action() -> void:
+	var root := EditorInterface.get_edited_scene_root()
+	if root == null:
+		return
+	var manager := get_undo_redo()
+	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
+	if history != null and history.has_undo():
+		history.undo()
+		status_label.text = "Undid the last NEXUS action."
+	else:
+		status_label.text = "Nothing to undo."
+
+
+func _redo_action() -> void:
+	var root := EditorInterface.get_edited_scene_root()
+	if root == null:
+		return
+	var manager := get_undo_redo()
+	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
+	if history != null and history.has_redo():
+		history.redo()
+		status_label.text = "Redid the last NEXUS action."
+	else:
+		status_label.text = "Nothing to redo."
