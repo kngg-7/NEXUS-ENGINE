@@ -21,6 +21,7 @@ func _enter_tree() -> void:
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dock.add_child(subtitle)
 
+	_add_action_button("Create 3D Scene", _create_3d_scene)
 	_add_action_button("Add 3D Cube", _add_cube)
 	_add_action_button("Add Camera", _add_camera)
 	_add_action_button("Add Directional Light", _add_light)
@@ -51,6 +52,29 @@ func _add_action_button(caption: String, action: Callable) -> void:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(action)
 	dock.add_child(button)
+
+
+
+
+func _create_3d_scene() -> void:
+	if EditorInterface.get_edited_scene_root() != null:
+		status_label.text = "A scene is already open. Save or close it before creating a new one."
+		return
+	var root := Node3D.new()
+	root.name = "Main"
+	EditorInterface.add_root_node(root)
+	var scenes_dir := ProjectSettings.globalize_path("res://scenes")
+	var dir_error := DirAccess.make_dir_recursive_absolute(scenes_dir)
+	if dir_error != OK:
+		status_label.text = "Could not create the scenes folder."
+		return
+	var scene_path := "res://scenes/nexus_main.tscn"
+	var suffix := 2
+	while FileAccess.file_exists(scene_path):
+		scene_path = "res://scenes/nexus_main_" + str(suffix) + ".tscn"
+		suffix += 1
+	EditorInterface.save_scene_as(scene_path)
+	status_label.text = "Created and saved " + scene_path
 
 
 func _get_3d_scene_root() -> Node3D:
