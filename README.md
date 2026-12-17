@@ -31,6 +31,7 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - Local 2D and 3D project generation, saved under the app's `user://NEXUSProjects` directory.
 - A 3D sandbox viewport with add/select/delete/reset, orbit, two-finger pan, pinch zoom, and axis-based move/rotate/scale controls.
 - `addons/nexus_mobile_workspace/` — an editor-side Godot plugin for creating a starter 3D scene, adding objects, inspecting selection, saving, and running.
+- `templates/nexus_3d_starter/` — starter 3D project with the NEXUS addon enabled; downloadable as a ZIP artifact.
 - `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
 - `tools/validate_project.py` and `tests/` — structural checks and unit tests.
 - `.github/workflows/validate.yml` — headless Godot import, runtime smoke tests, and generated 2D/3D project validation.
