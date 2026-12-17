@@ -25,6 +25,7 @@ var editor_objects: Array[Node3D] = []
 var touch_start := Vector2.ZERO
 var pending_pick := false
 var pending_pick_position := Vector2.ZERO
+var active_touches: Dictionary = {}
 
 
 func _physics_process(_delta: float) -> void:
@@ -346,7 +347,7 @@ func _add_editor_page() -> void:
 	editor_slider.value_changed.connect(_editor_apply_transform)
 	page_body.add_child(editor_slider)
 
-	_add_text("Touch: tap an object to select, drag to orbit, pinch to zoom. Use Move / Rotate / Scale and X / Y / Z to edit the selected object.")
+	_add_text("Touch: tap to select, one-finger drag to orbit, two-finger drag to pan, pinch to zoom. Use Move / Rotate / Scale and X / Y / Z to edit the selected object.")
 	_editor_reset_scene()
 
 
@@ -421,12 +422,19 @@ func _editor_select_at(screen_position: Vector2) -> void:
 func _on_editor_viewport_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
-			touch_start = event.position
-		elif event.position.distance_to(touch_start) < 12.0:
+			active_touches[event.index] = event.position
+			if active_touches.size() == 1:
+				touch_start = event.position
+		elif event.position.distance_to(touch_start) < 12.0 and active_touches.size() <= 1:
 			pending_pick_position = event.position
 			pending_pick = true
+		active_touches.erase(event.index)
 	elif event is InputEventScreenDrag:
-		_editor_orbit(event.relative)
+		active_touches[event.index] = event.position
+		if active_touches.size() >= 2:
+			_editor_pan(event.relative)
+		else:
+			_editor_orbit(event.relative)
 	elif event is InputEventMagnifyGesture:
 		editor_camera.position.z = clampf(editor_camera.position.z / event.factor, 3.0, 18.0)
 	elif event is InputEventMouseButton:
@@ -446,6 +454,17 @@ func _editor_orbit(delta: Vector2) -> void:
 		return
 	editor_camera_pivot.rotation.y -= delta.x * 0.008
 	editor_camera_pivot.rotation.x = clampf(editor_camera_pivot.rotation.x - delta.y * 0.008, -1.0, 1.0)
+
+
+
+
+func _editor_pan(delta: Vector2) -> void:
+	if editor_camera == null or editor_camera_pivot == null:
+		return
+	var camera_right := editor_camera.global_transform.basis.x
+	var camera_up := editor_camera.global_transform.basis.y
+	var pan_scale := editor_camera.position.length() * 0.0015
+	editor_camera_pivot.position += (-camera_right * delta.x + camera_up * delta.y) * pan_scale
 
 
 func _editor_set_mode(mode: String) -> void:
