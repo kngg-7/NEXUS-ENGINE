@@ -38,6 +38,8 @@ func _enter_tree() -> void:
 	dock.add_child(status_label)
 
 	add_control_to_dock(DOCK_SLOT_LEFT_UL, dock)
+	if OS.get_cmdline_user_args().has("--smoke-plugin"):
+		call_deferred("_run_plugin_smoke_test")
 
 
 func _exit_tree() -> void:
@@ -207,3 +209,31 @@ func _redo_action() -> void:
 		status_label.text = "Redid the last NEXUS action."
 	else:
 		status_label.text = "Nothing to redo."
+
+
+func _run_plugin_smoke_test() -> void:
+	EditorInterface.open_scene_from_path("res://scenes/editor_test_3d.tscn")
+	await get_tree().process_frame
+	var root := EditorInterface.get_edited_scene_root() as Node3D
+	if root == null:
+		push_error("NEXUS plugin smoke test could not open its 3D scene.")
+		get_tree().quit()
+		return
+	_add_cube()
+	var cube := root.get_node_or_null("NexusCube") as MeshInstance3D
+	if cube == null:
+		push_error("NEXUS plugin smoke test failed to add a cube.")
+		get_tree().quit()
+		return
+	var initial_x := cube.position.x
+	_move_selection_x()
+	var moved_x := cube.position.x
+	_undo_action()
+	var undone_x := cube.position.x
+	_redo_action()
+	var redone_x := cube.position.x
+	if is_equal_approx(initial_x, moved_x) or not is_equal_approx(initial_x, undone_x) or not is_equal_approx(moved_x, redone_x):
+		push_error("NEXUS plugin undo/redo smoke test failed.")
+	else:
+		print("NEXUS_PLUGIN_SMOKE_OK")
+	get_tree().quit()
