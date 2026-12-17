@@ -1,0 +1,87 @@
+# NEXUS ENGINE Roadmap
+
+This roadmap is staged to reduce risk. A milestone is complete only when its acceptance checks pass on real target devices.
+
+## Phase 0 — Foundation and feasibility (current)
+
+- [x] Create the project repository.
+- [ ] Record product requirements and non-goals.
+- [ ] Audit Godot 4.x upstream Android editor capabilities, build requirements, and license obligations.
+- [ ] Select and pin an upstream revision.
+- [ ] Establish reproducible build instructions and CI checks.
+- [ ] Define a small Android device test matrix.
+
+**Exit criteria:** a reproducible upstream baseline build and a documented fork strategy.
+
+## Phase 1 — Android editor proof of concept
+
+- [ ] Launch a project browser on Android.
+- [ ] Open and save a small 3D sample project.
+- [ ] Touch navigation: orbit, pan, zoom, select, transform.
+- [ ] Responsive portrait and landscape layouts.
+- [ ] Import a GLB asset and preserve its metadata.
+- [ ] Run a minimal project on-device.
+
+**Exit criteria:** create/open/edit/save/run a small project on a real Android phone without a desktop.
+
+## Phase 2 — Mobile-first editor experience
+
+- [ ] Scene tree, inspector, asset browser, and compact bottom navigation.
+- [ ] Contextual tools and configurable workspaces.
+- [ ] Undo/redo and recoverable autosave.
+- [ ] Keyboard, mouse, stylus, and touch support.
+- [ ] Accessibility, localization, and Arabic right-to-left layout testing.
+
+## Phase 3 — Asset and Blender pipeline
+
+- [ ] GLB/glTF import and export validation.
+- [ ] Blender background automation scripts.
+- [ ] Texture/material conversion and compression presets.
+- [ ] Skeleton and animation import validation.
+- [ ] Asset provenance and license metadata.
+- [ ] Clear errors for unsupported or oversized assets.
+
+## Phase 4 — AI-assisted authoring (optional)
+
+- [ ] Prompt-to-project specification.
+- [ ] Convert specification into a reviewable task plan.
+- [ ] AI actions use validated editor APIs; never arbitrary destructive edits by default.
+- [ ] Preview changes, approve, undo, and restore checkpoints.
+- [ ] AI-assisted scene layout and script drafting.
+- [ ] Automated error explanation and suggested fixes.
+- [ ] Local and hosted model adapters; no mandatory paid provider.
+
+**Exit criteria:** AI can make a small, reversible, testable change to a sample project without corrupting it.
+
+## Phase 5 — Performance and device compatibility
+
+- [ ] Profile CPU, GPU, memory, storage, and thermal behavior.
+- [ ] Scalable renderer and quality presets.
+- [ ] Texture/audio import budgets.
+- [ ] LOD, occlusion, instancing, and resource streaming guidance/tools.
+- [ ] Low-memory recovery and crash diagnostics.
+- [ ] Test on low-, mid-, and high-tier Android devices.
+
+## Phase 6 — Build, export, and desktop companion
+
+- [ ] Android export templates and signing workflow.
+- [ ] APK/AAB build pipeline.
+- [ ] Windows and Linux companion workflow.
+- [ ] Project format compatibility and migration checks.
+- [ ] Optional sync with conflict detection; local projects remain usable offline.
+
+## Phase 7 — Beta readiness
+
+- [ ] Security and dependency audit.
+- [ ] License notices and third-party attribution.
+- [ ] Performance regression suite.
+- [ ] Sample projects and documentation.
+- [ ] Backup, recovery, and upgrade tests.
+
+## Non-goals for the first prototype
+
+- Reimplementing a complete rendering engine from scratch.
+- Running large AI models continuously inside shipped games.
+- Promising that every 3D game will run smoothly on every phone.
+- One-prompt generation of a finished, production-ready game without iteration.
+- Bundling proprietary tools or assets without redistribution rights.
