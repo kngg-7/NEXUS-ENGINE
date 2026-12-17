@@ -35,9 +35,10 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - `tools/validate_project.py` and `tests/` — structural checks and unit tests.
 - `.github/workflows/validate.yml` — headless Godot import, runtime smoke tests, and generated 2D/3D project validation.
 - `.github/workflows/android-preview.yml` — debug APK build, package/signature verification, and artifact upload.
+- `.github/workflows/android-editor-source.yml` — manual build of a NEXUS-branded Godot Android Editor from the pinned source.
 - `docs/GODOT_ANDROID_FEASIBILITY.md`, `docs/MOBILE_UX_SPEC.md`, and `docs/ANDROID_DEVICE_TEST_PLAN.md` — feasibility, UX, and device test requirements.
 
-The debug APK is signed with a temporary CI key. It is for installation/testing only, not a Play Store release. The exported app does not yet embed the Godot editor; the editor plugin is used when the project is opened in Godot itself.
+The standalone shell APK is signed with a temporary CI key and is only a UX preview, not the final editor or a Play Store release. The next editor milestone is a NEXUS-branded build of the Godot Android Editor from pinned source; its build workflow is prepared but has not yet been run.
 
 Run the structural check from the repository root:
 
