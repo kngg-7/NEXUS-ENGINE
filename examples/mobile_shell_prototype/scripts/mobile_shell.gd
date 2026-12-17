@@ -567,7 +567,36 @@ func _editor_save_project() -> void:
 		return
 	file.store_string(JSON.stringify({"version": 1, "objects": objects}, "\t") + "\n")
 	file.close()
+	if not _editor_write_runtime_scene(objects):
+		status_label.text = _tr("Scene data saved, but the Godot runtime scene could not be written.")
+		return
 	status_label.text = _tr("Saved: ") + active_project_name
+
+
+func _editor_write_runtime_scene(objects: Array[Dictionary]) -> bool:
+	var scene_text := "[gd_scene load_steps=2 format=3]\\n\\n[sub_resource type=\\"BoxMesh\\" id=\\"BoxMesh_Q\\"]\\n\\n[node name=\\"Main\\" type=\\"Node3D\\"]\\n\\n"
+	scene_text += "[node name=\\"DirectionalLight3D\\" type=\\"DirectionalLight3D\\" parent=\\".\\"]\\nrotation_degrees = Vector3(-48, -32, 0)\\nlight_energy = 1.2\\n\\n"
+	scene_text += "[node name=\\"Camera3D\\" type=\\"Camera3D\\" parent=\\".\\"]\\nposition = Vector3(0, 3.2, 7.5)\\nrotation_degrees = Vector3(-23, 0, 0)\\ncurrent = true\\n\\n"
+	for entry in objects:
+		var node_name := str(entry.get("name", "Cube"))
+		node_name = node_name.replace(" ", "_").replace("/", "_").replace("\\", "_").replace("\\\"","")
+		var position := _json_to_vector3(entry.get("position", [0.0, 0.5, 0.0]), Vector3(0, 0.5, 0))
+		var rotation := _json_to_vector3(entry.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
+		var scale_value := _json_to_vector3(entry.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)
+		scene_text += "[node name=\\"%s\\" type=\\"MeshInstance3D\\" parent=\\".\\"]\\nmesh = SubResource(\\"BoxMesh_Q\\")\\nposition = Vector3(%s, %s, %s)\\nrotation_degrees = Vector3(%s, %s, %s)\\nscale = Vector3(%s, %s, %s)\\n\\n" % [
+			node_name,
+			str(position.x), str(position.y), str(position.z),
+			str(rotation.x), str(rotation.y), str(rotation.z),
+			str(scale_value.x), str(scale_value.y), str(scale_value.z)
+		]
+	var scene_path := active_project_path.path_join("scenes/main.tscn")
+	var scene_file := FileAccess.open(scene_path, FileAccess.WRITE)
+	if scene_file == null:
+		return false
+	scene_file.store_string(scene_text)
+	scene_file.close()
+	return true
+
 
 
 func _make_editor_spacer() -> Control:
