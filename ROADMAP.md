@@ -51,6 +51,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 3 — Asset and Blender pipeline
 
+- [x] Define asset provenance and redistribution policy.
+- [x] Add manifest validator for HTTPS source/license links, attribution, redistribution permission, SHA-256, safe paths, and GLB headers.
 - [ ] GLB/glTF import and export validation.
 - [ ] Blender background automation scripts.
 - [ ] Texture/material conversion and compression presets.
