@@ -7,7 +7,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Create the project repository.
 - [x] Record product requirements and non-goals.
 - [x] Audit Godot 4.8 Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
-- [x] Select Godot 4.8-stable as the prototype target; full commit SHA must be recorded before vendoring source.
+- [x] Pin Godot 4.8-stable prototype baseline to `6b1d9928daae3867beddb1110a99468b4b09cf34`.
 - [ ] Reproduce an unmodified Godot 4.8 Android editor source build.
 - [ ] Validate the stock Android editor + GABE export workflow on a real device.
 - [ ] Record the reproducible toolchain and license/dependency inventory.
@@ -19,7 +19,13 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 1 — Android editor proof of concept
 
-- [x] Create an initial mobile navigation shell prototype with local starter-project generation (UI-only prototype; not yet connected to the Godot editor/runtime).
+- [x] Create an initial mobile navigation shell prototype.
+- [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
+- [x] Add a 3D sandbox viewport with object creation, selection, orbit, pinch zoom, and axis-based transforms.
+- [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, and run actions.
+- [x] Build and upload a signed debug APK through GitHub Actions.
+- [ ] Install the APK and validate the shell on a physical Android phone.
+- [ ] Connect the project browser to the real Godot editor workflow so users can open and edit generated projects inside NEXUS.
 
 - [ ] Launch a NEXUS project browser on Android.
 - [ ] Open and save a small 3D sample project.
@@ -70,8 +76,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 6 — Build, export, and desktop companion
 
-- [ ] Android export templates and signing workflow.
-- [ ] APK/AAB build pipeline.
+- [x] Android debug export-template and APK build pipeline.
+- [ ] Production release signing and AAB pipeline.
 - [ ] Windows and Linux companion workflow.
 - [ ] Project format compatibility and migration checks.
 - [ ] Optional sync with conflict detection; local projects remain usable offline.
