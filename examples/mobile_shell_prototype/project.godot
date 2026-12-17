@@ -1,8 +1,8 @@
-; NEXUS Engine mobile editor shell prototype
+; Q mobile editor shell
 config_version=5
 
 [application]
-config/name="NEXUS ENGINE Mobile Shell"
+config/name="Q"
 run/main_scene="res://scenes/main.tscn"
 
 [display]
