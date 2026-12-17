@@ -6,6 +6,7 @@ var status_label: Label
 var ui_language := "en"
 var ai_endpoint_input: LineEdit
 var ai_model_input: LineEdit
+var ai_key_input: LineEdit
 var ai_prompt_input: TextEdit
 var ai_output: TextEdit
 var ai_request: HTTPRequest
@@ -16,6 +17,8 @@ const AR_TRANSLATIONS := {
 	"Optional AI Assistant": "مساعد ذكاء اصطناعي اختياري",
 	"OpenAI-compatible endpoint": "عنوان مزود متوافق مع OpenAI",
 	"Model": "النموذج",
+	"API key (session only)": "مفتاح API (لهذه الجلسة فقط)",
+	"Key is held in memory only and cleared when Q closes.": "يُحفظ المفتاح في الذاكرة فقط ويُمسح عند إغلاق Q.",
 	"Prompt": "اكتب طلبك هنا...",
 	"Ask AI": "اسأل المساعد",
 	"Set Q_AI_API_KEY in the app environment. The key is never saved in the project.": "اضبط Q_AI_API_KEY في بيئة التشغيل. لا يُحفظ المفتاح داخل المشروع.",
@@ -149,6 +152,10 @@ func _add_ai_assistant() -> void:
 	ai_model_input.placeholder_text = _tr("Model")
 	ai_model_input.text = "gpt-4.1-mini"
 	dock.add_child(ai_model_input)
+	ai_key_input = LineEdit.new()
+	ai_key_input.placeholder_text = _tr("API key (session only)")
+	ai_key_input.secret = true
+	dock.add_child(ai_key_input)
 	ai_prompt_input = TextEdit.new()
 	ai_prompt_input.placeholder_text = _tr("Prompt")
 	ai_prompt_input.custom_minimum_size = Vector2(0, 100)
@@ -160,7 +167,7 @@ func _add_ai_assistant() -> void:
 	ask.pressed.connect(_ask_ai)
 	dock.add_child(ask)
 	var privacy := Label.new()
-	privacy.text = _tr("Set Q_AI_API_KEY in the app environment. The key is never saved in the project.")
+	privacy.text = _tr("Key is held in memory only and cleared when Q closes.")
 	privacy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dock.add_child(privacy)
 	ai_output = TextEdit.new()
@@ -182,7 +189,9 @@ func _ask_ai() -> void:
 	if prompt.is_empty():
 		status_label.text = _tr("Enter a prompt first.")
 		return
-	var api_key := OS.get_environment("Q_AI_API_KEY").strip_edges()
+	var api_key := ai_key_input.text.strip_edges()
+	if api_key.is_empty():
+		api_key = OS.get_environment("Q_AI_API_KEY").strip_edges()
 	if api_key.is_empty():
 		status_label.text = _tr("Set Q_AI_API_KEY before using the assistant.")
 		return
@@ -231,7 +240,7 @@ func _on_ai_request_completed(result: int, response_code: int, _headers: PackedS
 
 
 func _run_ai_ui_smoke_test() -> void:
-	if ai_endpoint_input == null or ai_model_input == null or ai_prompt_input == null or ai_output == null or ai_request == null:
+	if ai_endpoint_input == null or ai_model_input == null or ai_key_input == null or ai_prompt_input == null or ai_output == null or ai_request == null:
 		push_error("Q AI UI smoke test failed: required controls were not created.")
 		get_tree().quit(1)
 		return
@@ -239,7 +248,7 @@ func _run_ai_ui_smoke_test() -> void:
 		push_error("Q AI UI smoke test failed: endpoint or model default is empty.")
 		get_tree().quit(1)
 		return
-	if not ai_output.editable == false:
+	if ai_output.editable:
 		push_error("Q AI UI smoke test failed: response panel must be review-only.")
 		get_tree().quit(1)
 	print("Q_AI_UI_SMOKE_OK")
