@@ -4,7 +4,7 @@
 
 NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from Android, with a companion desktop workflow and optional AI-assisted creation tools.
 
-> Status: **Early prototype foundation.** The repository now includes a Godot 4.8 starter project, a structural validator, and CI checks. It is still not a complete engine or NEXUS Android editor; no NEXUS APK is available yet.
+> Status: **Runnable Android preview prototype.** A debug APK now builds through GitHub Actions. This is an early shell and sandbox, not a complete game editor or a production release.
 
 ## Product principles
 
@@ -17,7 +17,7 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 
 ## Initial technical direction
 
-- Engine foundation: evaluate and pin a stable Godot 4.x upstream revision; maintain changes as a clearly documented fork.
+- Engine foundation: Godot 4.8-stable, pinned to upstream commit `6b1d9928daae3867beddb1110a99468b4b09cf34`; source has not yet been vendored or forked.
 - Native Android editor experience: design a purpose-built mobile workspace rather than simply shrinking the desktop editor.
 - Desktop companion: Windows and Linux workflows, with project portability and optional synchronization.
 - Asset interchange: glTF/GLB as the preferred 3D interchange format; Blender automation through scripts and file-based pipelines.
@@ -27,10 +27,17 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 
 ## Current prototype assets
 
+- `examples/mobile_shell_prototype/` — Android-first shell with Home, Editor, Projects, Assets, and Settings pages.
+- Local 2D and 3D project generation, saved under the app's `user://NEXUSProjects` directory.
+- A 3D sandbox viewport with add/select/delete/reset, orbit, pinch zoom, and axis-based move/rotate/scale controls.
+- `addons/nexus_mobile_workspace/` — an editor-side Godot plugin for creating a starter 3D scene, adding objects, inspecting selection, saving, and running.
 - `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
-- `tools/validate_project.py` — dependency-free structural project checker.
-- `.github/workflows/validate.yml` — Python syntax and starter-project validation on pushes and pull requests.
-- `docs/GODOT_ANDROID_FEASIBILITY.md` — updated Godot 4.8 Android and GABE feasibility review.
+- `tools/validate_project.py` and `tests/` — structural checks and unit tests.
+- `.github/workflows/validate.yml` — headless Godot import, runtime smoke tests, and generated 2D/3D project validation.
+- `.github/workflows/android-preview.yml` — debug APK build, package/signature verification, and artifact upload.
+- `docs/GODOT_ANDROID_FEASIBILITY.md`, `docs/MOBILE_UX_SPEC.md`, and `docs/ANDROID_DEVICE_TEST_PLAN.md` — feasibility, UX, and device test requirements.
+
+The debug APK is signed with a temporary CI key. It is for installation/testing only, not a Play Store release. The exported app does not yet embed the Godot editor; the editor plugin is used when the project is opened in Godot itself.
 
 Run the structural check from the repository root:
 
@@ -40,9 +47,9 @@ python tools/validate_project.py examples/blank_3d
 
 This check does not replace importing and running the project in Godot on a real device.
 
-## Planned milestones
+## Build and test
 
-See [ROADMAP.md](ROADMAP.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
+See [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), and [Android preview build notes](docs/ANDROID_PREVIEW_BUILD.md). The latest successful Android preview build is available from the GitHub Actions workflow artifacts.
 
 ## Repository layout (planned)
 
