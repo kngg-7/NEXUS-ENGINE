@@ -109,9 +109,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func _ready() -> void:
-	ui_language = "ar" if OS.get_locale_language().begins_with("ar") else "en"
-	_build_shell()
 	var user_args := OS.get_cmdline_user_args()
+	ui_language = "ar" if OS.get_locale_language().begins_with("ar") or user_args.has("--smoke-arabic") else "en"
+	_build_shell()
 	if user_args.has("--smoke-create-projects"):
 		_create_demo_project("2d")
 		_create_demo_project("3d")
