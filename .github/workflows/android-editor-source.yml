@@ -51,15 +51,35 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "scons==4.9.1" zstandard
 
+      - name: Validate NEXUS branding script
+        run: python -m py_compile tools/brand_godot_android_editor.py
+
       - name: Apply NEXUS app branding
         run: python tools/brand_godot_android_editor.py godot-src
+
+      - name: Install Godot Android native dependencies
+        working-directory: godot-src
+        run: |
+          python misc/scripts/install_swappy_android.py
+          if python misc/scripts/install_accesskit.py; then
+            ACCESSKIT_ENABLED=yes
+          else
+            ACCESSKIT_ENABLED=no
+          fi
+          if python misc/scripts/install_perfetto.py; then
+            PROFILER_ENABLED=perfetto
+          else
+            PROFILER_ENABLED=none
+          fi
+          echo "ACCESSKIT_ENABLED=$ACCESSKIT_ENABLED" >> "$GITHUB_ENV"
+          echo "PROFILER_ENABLED=$PROFILER_ENABLED" >> "$GITHUB_ENV"
 
       - name: Build Godot Android editor native binaries
         working-directory: godot-src
         run: |
           export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/29.0.14206865"
           export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
-          scons platform=android arch=arm64 production=yes target=editor generate_android_binaries=yes -j4
+          scons platform=android arch=arm64 production=yes target=editor generate_android_binaries=yes swappy=yes accesskit="$ACCESSKIT_ENABLED" profiler="$PROFILER_ENABLED" -j4
 
       - name: Package NEXUS Android editor APK
         working-directory: godot-src/platform/android/java
