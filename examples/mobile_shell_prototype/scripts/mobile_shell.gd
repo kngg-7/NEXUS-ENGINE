@@ -67,7 +67,9 @@ const AR_TRANSLATIONS := {
 	"Choose the language used by the NEXUS shell.": "اختر لغة واجهة NEXUS.",
 	"Switch language": "تبديل اللغة",
 	"Arabic": "العربية",
-	"English": "الإنجليزية"
+	"English": "الإنجليزية",
+	"Choose the language used by the NEXUS shell.": "اختر لغة واجهة NEXUS.",
+	"Current language: ": "اللغة الحالية: "
 }
 
 
@@ -269,7 +271,7 @@ func _show_project_details(project_path: String) -> void:
 func _add_settings_page() -> void:
 	_add_heading("Settings", "Choose the language used by the NEXUS shell.")
 	var language_name := "Arabic" if ui_language == "ar" else "English"
-	_add_card("Interface language", "Current language: " + _tr(language_name), "Switch language", _toggle_language)
+	_add_card("Interface language", _tr("Current language: ") + _tr(language_name), "Switch language", _toggle_language)
 
 
 func _toggle_language() -> void:
@@ -312,7 +314,7 @@ func _add_section_label(value: String) -> void:
 
 func _add_text(value: String) -> void:
 	var label := Label.new()
-	label.text = value
+	label.text = _tr(value)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_color_override("font_color", MUTED)
 	label.add_theme_font_size_override("font_size", 13)
@@ -444,7 +446,7 @@ func _add_editor_page() -> void:
 
 func _add_editor_button(parent: HBoxContainer, caption: String, action: Callable) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = _tr(caption)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 44
 	button.pressed.connect(action)
@@ -625,7 +627,7 @@ func _editor_delete_selected() -> void:
 	selected_object.queue_free()
 	editor_objects.erase(selected_object)
 	selected_object = null
-	editor_selection_label.text = "Selected: none"
+	editor_selection_label.text = _tr("Selected: none")
 	_editor_update_slider()
 
 
