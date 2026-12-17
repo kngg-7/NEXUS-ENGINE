@@ -116,9 +116,9 @@ func _add_camera() -> void:
 	var camera := Camera3D.new()
 	camera.name = "NexusCamera"
 	camera.position = Vector3(0, 3, 8)
-	camera.look_at(Vector3.ZERO, Vector3.UP)
 	root.add_child(camera)
 	camera.owner = root
+	camera.look_at(Vector3.ZERO, Vector3.UP)
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(camera)
 	EditorInterface.mark_scene_as_unsaved()
