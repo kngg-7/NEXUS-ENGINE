@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-17  
 **Candidate upstream:** Godot 4.8-stable  
-**Release commit shown by upstream GitHub release:** `6b1d992` (short SHA; verify full SHA before vendoring source).  
+**Release commit shown by upstream GitHub release:** `6b1d9928daae3867beddb1110a99468b4b09cf34` (verified full 40-character SHA).  
 **Status:** Documentation audit complete. A reproducible source build has NOT yet been performed.
 
 ## Executive decision
