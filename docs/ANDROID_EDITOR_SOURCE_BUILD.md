@@ -15,11 +15,12 @@ Run **Build NEXUS Android Editor from Godot source** from GitHub Actions.
 The workflow:
 1. Checks out the pinned Godot source and recursive submodules.
 2. Installs JDK 17, Android SDK 36, NDK 29.0.14206865, CMake, Python, and SCons.
-3. Changes the Android editor application ID to `com.nexus.engine.editor` and app label to `NEXUS ENGINE`.
-4. Builds the ARM64 Android editor native binaries with SCons.
-5. Packages the Android editor using Godot's Gradle task.
-6. Verifies the resulting APK package ID and signature.
-7. Uploads a debug APK artifact.
+3. Changes the Android editor application ID to `com.nexus.engine.editor`, app label to `NEXUS ENGINE`, and adaptive launcher icon.
+4. Installs the required Swappy frame-pacing dependency and optional AccessKit/Perfetto dependencies.
+5. Builds the ARM64 Android editor native binaries with SCons.
+6. Packages the Android editor using Godot's Gradle task.
+7. Verifies the resulting APK package ID and signature.
+8. Uploads a debug APK artifact.
 
 ## Scope and limitations
 
