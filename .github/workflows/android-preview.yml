@@ -86,3 +86,18 @@ jobs:
           path: build/NEXUS-Mobile-Workspace-addon.zip
           if-no-files-found: error
           retention-days: 14
+
+      - name: Package NEXUS 3D starter template
+        run: |
+          mkdir -p build/template/addons
+          cp -R templates/nexus_3d_starter/. build/template/
+          cp -R examples/mobile_shell_prototype/addons/nexus_mobile_workspace build/template/addons/
+          (cd build/template && zip -r ../NEXUS-3D-Starter-Template.zip .)
+
+      - name: Upload NEXUS 3D starter template
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NEXUS-3D-Starter-Template
+          path: build/NEXUS-3D-Starter-Template.zip
+          if-no-files-found: error
+          retention-days: 14
