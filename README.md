@@ -54,9 +54,15 @@ python tools/validate_project.py examples/blank_3d
 
 This check does not replace importing and running the project in Godot on a real device.
 
+## Preview downloads
+
+A successful debug preview build is available from [GitHub Actions run #50039053749](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50039053749). Download the `NEXUS-Mobile-Shell-debug` artifact for the standalone shell APK, `NEXUS-3D-Starter-Template` for a starter project, or `NEXUS-Mobile-Workspace-addon` for the editor addon. GitHub artifacts expire after 14 days; newer builds appear in the [Android preview workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-preview.yml).
+
+The separate [NEXUS Android Editor source-build workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml) builds the branded Godot Android Editor. It is the intended full editor host; its first source build is still being validated.
+
 ## Build and test
 
-See [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), and [Android preview build notes](docs/ANDROID_PREVIEW_BUILD.md). The latest successful Android preview build is available from the GitHub Actions workflow artifacts.
+See [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), and [Android preview build notes](docs/ANDROID_PREVIEW_BUILD.md).
 
 ## Repository layout (planned)
 
