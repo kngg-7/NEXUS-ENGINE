@@ -36,3 +36,12 @@ jobs:
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5
       - name: Run scene editor sandbox smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor
+      - name: Test local 2D and 3D project creation
+        shell: bash
+        run: |
+          output="$(godot --headless --path examples/mobile_shell_prototype -- --smoke-create-projects)"
+          echo "$output"
+          data_dir="$(printf '%s\\n' "$output" | sed -n 's/^NEXUS_USER_DATA_DIR=//p' | tail -n 1)"
+          test -n "$data_dir"
+          python tools/validate_project.py "$data_dir/NEXUSProjects/First2DProject"
+          python tools/validate_project.py "$data_dir/NEXUSProjects/First3DProject"
