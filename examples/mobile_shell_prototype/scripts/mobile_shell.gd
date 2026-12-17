@@ -113,8 +113,8 @@ func _ready() -> void:
 	ui_language = "ar" if OS.get_locale_language().begins_with("ar") or user_args.has("--smoke-arabic") else "en"
 	_build_shell()
 	if user_args.has("--smoke-create-projects"):
-		_create_demo_project("2d")
-		_create_demo_project("3d")
+		_create_demo_project("2d", false)
+		_create_demo_project("3d", false)
 		print("NEXUS_USER_DATA_DIR=", OS.get_user_data_dir())
 		get_tree().quit()
 	elif user_args.has("--smoke-editor"):
@@ -643,7 +643,7 @@ func _editor_reset_scene() -> void:
 	_editor_add_cube()
 
 
-func _create_demo_project(template: String = "3d") -> void:
+func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> void:
 	var root_path := "user://NEXUSProjects"
 	var template_name := "2D" if template == "2d" else "3D"
 	var project_name := "First" + template_name + "Project"
@@ -699,5 +699,8 @@ func _create_demo_project(template: String = "3d") -> void:
 	metadata_file.store_string(JSON.stringify(metadata, "\t") + "\n")
 	metadata_file.close()
 
-	status_label.text = _tr("Created locally: ") + project_name
-	_show_page("projects")
+	if status_label != null:
+		status_label.text = _tr("Created locally: ") + project_name
+	print("NEXUS_PROJECT_CREATED=", project_name)
+	if refresh_ui:
+		_show_page("projects")
