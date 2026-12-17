@@ -106,6 +106,7 @@ var active_touches: Dictionary = {}
 var active_project_path := ""
 var active_project_name := ""
 var active_project_template := "3d"
+var last_created_project_path := ""
 
 
 func _tr(value: String) -> String:
@@ -131,6 +132,8 @@ func _ready() -> void:
 		get_tree().quit()
 	elif user_args.has("--smoke-editor"):
 		_show_page("editor")
+	elif user_args.has("--smoke-project-editor"):
+		_smoke_project_editor_persistence()
 	else:
 		_show_page("home")
 
@@ -783,6 +786,7 @@ func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> v
 		project_path = root_path.path_join(project_name)
 		suffix += 1
 
+	last_created_project_path = project_path
 	var absolute_path := ProjectSettings.globalize_path(project_path)
 	var scenes_path := absolute_path.path_join("scenes")
 	if DirAccess.make_dir_recursive_absolute(scenes_path) != OK:
@@ -833,3 +837,39 @@ func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> v
 	print("NEXUS_PROJECT_CREATED=", project_name)
 	if refresh_ui:
 		_show_page("projects")
+
+
+
+func _smoke_project_editor_persistence() -> void:
+	_create_demo_project("3d", false)
+	if last_created_project_path.is_empty():
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: project creation failed")
+		get_tree().quit(1)
+		return
+	active_project_path = last_created_project_path
+	active_project_name = active_project_path.get_file()
+	_show_page("editor")
+	_editor_save_project()
+	var saved_path := active_project_path.path_join("scenes/q_scene.json")
+	if not FileAccess.file_exists(saved_path):
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: scene file missing after save")
+		get_tree().quit(1)
+		return
+	var saved_file := FileAccess.open(saved_path, FileAccess.READ)
+	if saved_file == null:
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: could not read saved scene")
+		get_tree().quit(1)
+		return
+	var saved_data: Variant = JSON.parse_string(saved_file.get_as_text())
+	saved_file.close()
+	if not saved_data is Dictionary or not saved_data.get("objects", []) is Array or saved_data.get("objects", []).is_empty():
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: saved scene has no objects")
+		get_tree().quit(1)
+		return
+	_show_page("editor")
+	if editor_objects.size() != saved_data.get("objects", []).size():
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: reopened scene object count mismatch")
+		get_tree().quit(1)
+		return
+	print("Q_PROJECT_EDITOR_PERSISTENCE_OK=", active_project_path)
+	get_tree().quit()
