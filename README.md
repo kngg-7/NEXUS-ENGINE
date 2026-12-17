@@ -45,7 +45,7 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - `.github/workflows/android-editor-source.yml` — manual build of a NEXUS-branded Godot Android Editor from the pinned source.
 - `docs/GODOT_ANDROID_FEASIBILITY.md`, `docs/MOBILE_UX_SPEC.md`, and `docs/ANDROID_DEVICE_TEST_PLAN.md` — feasibility, UX, and device test requirements.
 
-The standalone shell APK is signed with a temporary CI key and is only a UX preview, not the final editor or a Play Store release. The next editor milestone is a NEXUS-branded build of the Godot Android Editor from pinned source; its build workflow is prepared but has not yet been run.
+The standalone shell APK is signed with a temporary CI key and is only a UX preview, not the final editor or a Play Store release. The previous Android editor build changed the package/app label but still showed Godot branding inside the editor. A full in-editor rebrand patch now replaces the Project Manager logo, editor title, and boot splash; a new source build is required before this branding can be considered verified.
 
 Run the structural check from the repository root:
 
@@ -57,7 +57,7 @@ This check does not replace importing and running the project in Godot on a real
 
 ## Full Android editor
 
-The NEXUS-branded Godot Android Editor has a successful source build. Download `NEXUS-ENGINE-Android-Editor-debug` from [build run #50038106100](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100). This is still a debug build; test it on physical devices before any public release.
+The previous debug editor build is available from [build run #50038106100](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100), but it still showed Godot branding inside the editor. The full NEXUS in-editor branding fix is committed and a fresh build is required. Check the [source-build workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml) for the new artifact.
 
 ## Preview downloads
 
