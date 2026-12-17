@@ -40,6 +40,12 @@ The NEXUS Android experience must be designed around touch. Godot 4.8 improves t
 
 The desktop companion may expose denser panels, but must use the same project data and action model.
 
+### Android editor host strategy
+
+The standalone shell APK is a UX experiment, not the final editor host. The first real NEXUS Android editor will be built from the pinned Godot Android Editor source. This reuses upstream project management, Android filesystem access, scene editing, import, and export instead of reimplementing them in a runtime app.
+
+NEXUS-specific behavior will initially be delivered through project templates and an editor addon. Keep Android app branding changes isolated to the Gradle editor module. Avoid invasive engine-core patches until a measured requirement cannot be met through editor APIs or plugins.
+
 ## 4. AI authoring architecture
 
 AI is an optional authoring client, not part of the game's runtime.
