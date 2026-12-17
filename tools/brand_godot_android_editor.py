@@ -124,7 +124,7 @@ def main() -> int:
         icons = root / "editor/icons"
         brand_svg = nexus_logo_svg()
         (icons / "TitleBarLogo.svg").write_text(brand_svg, encoding="utf-8")
-        (icons / "Logo.svg").write_text(nexus_logo_svg(187, 69).replace('viewBox="0 0 100 24"', 'viewBox="0 0 100 24"'), encoding="utf-8")
+        (icons / "Logo.svg").write_text(brand_svg, encoding="utf-8")
         (icons / "Godot.svg").write_text(
             '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24">'
             '<path fill="#72E0B2" d="M12 1 22 7v10l-10 6L2 17V7Zm0 3.1L5 8.2v7.6l7 4.1 7-4.1V8.2Z"/>'
@@ -133,6 +133,7 @@ def main() -> int:
         )
 
         # The editor boot splash is compiled into the native editor binary by SCons.
+        make_splash(root / "main/splash.png")
         make_splash(root / "main/splash_editor.png")
 
         # Ensure the editor's source-generated branding targets remain present.
@@ -140,6 +141,7 @@ def main() -> int:
             root / "editor/icons/TitleBarLogo.svg",
             root / "editor/icons/Logo.svg",
             root / "editor/icons/Godot.svg",
+            root / "main/splash.png",
             root / "main/splash_editor.png",
         ]
         if not all(p.is_file() and p.stat().st_size > 100 for p in required):
