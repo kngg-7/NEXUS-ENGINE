@@ -64,10 +64,11 @@ func _create_3d_scene() -> void:
 	root.name = "Main"
 	EditorInterface.add_root_node(root)
 	var scenes_dir := ProjectSettings.globalize_path("res://scenes")
-	var dir_error := DirAccess.make_dir_recursive_absolute(scenes_dir)
-	if dir_error != OK:
-		status_label.text = "Could not create the scenes folder."
-		return
+	if not DirAccess.dir_exists_absolute(scenes_dir):
+		var dir_error := DirAccess.make_dir_recursive_absolute(scenes_dir)
+		if dir_error != OK:
+			status_label.text = "Could not create the scenes folder."
+			return
 	var scene_path := "res://scenes/nexus_main.tscn"
 	var suffix := 2
 	while FileAccess.file_exists(scene_path):
