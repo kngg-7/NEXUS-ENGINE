@@ -1,4 +1,4 @@
-name: Build NEXUS Android Editor from Godot source
+name: Build Q Android Editor from Godot source
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout NEXUS configuration
+      - name: Checkout Q configuration
         uses: actions/checkout@v4
 
       - name: Checkout pinned Godot 4.8 source
@@ -55,10 +55,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "scons==4.9.1" zstandard
 
-      - name: Validate NEXUS branding script
+      - name: Validate Q branding script
         run: python -m py_compile tools/brand_godot_android_editor.py
 
-      - name: Apply NEXUS app branding
+      - name: Apply Q app branding
         run: python tools/brand_godot_android_editor.py godot-src
 
       - name: Install Godot Android native dependencies
@@ -85,7 +85,7 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
           scons platform=android arch=arm64 production=yes target=editor generate_android_binaries=yes swappy=yes accesskit="$ACCESSKIT_ENABLED" profiler="$PROFILER_ENABLED" -j4
 
-      - name: Package NEXUS Android editor APK
+      - name: Package Q Android editor APK
         working-directory: godot-src/platform/android/java
         run: ./gradlew --no-daemon generateGodotEditor
 
@@ -95,13 +95,13 @@ jobs:
           APK="bin/android_editor_builds/android_editor-android-debug.apk"
           test -s "$APK"
           app_id="$(apkanalyzer manifest application-id "$APK")"
-          test "$app_id" = "com.nexus.engine.editor.debug"
+          test "$app_id" = "com.q.engine.editor.debug"
           "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose "$APK"
 
-      - name: Upload NEXUS Android editor
+      - name: Upload Q Android editor
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NEXUS-ENGINE-Android-Editor-debug
+          name: Q-ENGINE-Android-Editor-debug
           path: godot-src/bin/android_editor_builds/android_editor-android-debug.apk
           if-no-files-found: error
           retention-days: 14
