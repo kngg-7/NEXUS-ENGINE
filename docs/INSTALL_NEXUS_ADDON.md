@@ -4,12 +4,14 @@ The addon is a Godot editor plugin. It runs inside the Godot editor, not inside 
 
 ## Install
 
+**Simplest path:** download the `NEXUS-3D-Starter-Template` artifact from a successful Android preview workflow run, extract it, and open the extracted folder in Godot 4.8. The addon is already included and enabled.
+
+**For an existing project:**
 1. Download the artifact named `NEXUS-Mobile-Workspace-addon` from a successful Android preview workflow run.
 2. Extract the ZIP into your Godot project root. It contains `addons/nexus_mobile_workspace/`.
-3. Open the project in Godot 4.8.
-4. Open **Project > Project Settings > Plugins**.
-5. Enable **NEXUS Mobile Workspace**.
-6. Open a 3D scene. The NEXUS dock appears in the editor.
+3. Open **Project > Project Settings > Plugins**.
+4. Enable **NEXUS Mobile Workspace**.
+5. Open a 3D scene. The NEXUS dock appears in the editor.
 
 ## Available actions
 
