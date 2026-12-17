@@ -1,8 +1,8 @@
-# NEXUS ENGINE
+# Q
 
 **A mobile-first game creation studio built around an optimized, open-source engine core.**
 
-NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from Android, with a companion desktop workflow and optional AI-assisted creation tools.
+Q aims to let creators build, test, and export 2D and 3D games from Android, with a companion desktop workflow and optional AI-assisted creation tools.
 
 > Status: **Runnable Android preview prototype.** A debug APK now builds through GitHub Actions. This is an early shell and sandbox, not a complete game editor or a production release.
 
@@ -32,9 +32,9 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - A 3D sandbox viewport with add/select/delete/reset, orbit, two-finger pan, pinch zoom, and axis-based move/rotate/scale controls.
 - Arabic/English shell localization with right-to-left layout and locale-aware addon labels.
 - `addons/nexus_mobile_workspace/` — an editor-side Godot plugin for creating starter 2D/3D scenes, adding shapes and objects, inspecting selection, saving, running, and undo/redo.
-- `templates/nexus_3d_starter/` — starter 3D project with the NEXUS addon enabled; downloadable as a ZIP artifact.
+- `templates/nexus_3d_starter/` — starter 3D project with the Q addon enabled; downloadable as a ZIP artifact.
 - `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
-- `.nexus/project.json` — versioned, engine-independent NEXUS project metadata; see [project format](docs/PROJECT_FORMAT.md).
+- `.nexus/project.json` — versioned, engine-independent Q project metadata; see [project format](docs/PROJECT_FORMAT.md).
 - `tools/validate_project.py` and `tools/validate_asset_manifest.py` — project structure, metadata, and asset provenance/GLB checks.
 - `assets/manifest.json` — asset provenance registry; currently empty until licensed assets are verified.
 - `tools/blender/export_glb_with_manifest.py` — Blender background export helper that registers verified source/license metadata.
@@ -42,7 +42,7 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - `tests/` — automated unit tests.
 - `.github/workflows/validate.yml` — headless Godot import, runtime smoke tests, and generated 2D/3D project validation.
 - `.github/workflows/android-preview.yml` — debug APK build, package/signature verification, and downloadable addon/template artifacts.
-- `.github/workflows/android-editor-source.yml` — manual build of a NEXUS-branded Godot Android Editor from the pinned source.
+- `.github/workflows/android-editor-source.yml` — manual build of a Q-branded Godot Android Editor from the pinned source.
 - `docs/GODOT_ANDROID_FEASIBILITY.md`, `docs/MOBILE_UX_SPEC.md`, and `docs/ANDROID_DEVICE_TEST_PLAN.md` — feasibility, UX, and device test requirements.
 
 The standalone shell APK is signed with a temporary CI key and is only a UX preview, not the final editor or a Play Store release. The previous Android editor build changed the package/app label but still showed Godot branding inside the editor. A full in-editor rebrand patch now replaces the Project Manager logo, editor title, and boot splash; a new source build is required before this branding can be considered verified.
@@ -57,11 +57,11 @@ This check does not replace importing and running the project in Godot on a real
 
 ## Full Android editor
 
-The previous debug editor build is available from [build run #50038106100](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100), but it still showed Godot branding inside the editor. The full NEXUS in-editor branding fix is committed and a fresh build is required. Check the [source-build workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml) for the new artifact.
+The previous debug editor build is available from [build run #50038106100](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100), but it still showed Godot branding inside the editor. The full Q in-editor branding fix is committed and a fresh build is required. Check the [source-build workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml) for the new artifact.
 
 ## Preview downloads
 
-A successful debug preview build is available from [GitHub Actions run #50039053749](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50039053749). Download the `NEXUS-Mobile-Shell-debug` artifact for the standalone shell APK, `NEXUS-3D-Starter-Template` for a starter project, or `NEXUS-Mobile-Workspace-addon` for the editor addon. GitHub artifacts expire after 14 days; newer builds appear in the [Android preview workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-preview.yml).
+A successful debug preview build is available from [GitHub Actions run #50039053749](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50039053749). Download the `Q-Mobile-Shell-debug` artifact for the standalone shell APK, `Q-3D-Starter-Template` for a starter project, or `Q-Mobile-Workspace-addon` for the editor addon. GitHub artifacts expire after 14 days; newer builds appear in the [Android preview workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-preview.yml).
 
 The full branded Godot Android Editor has now built successfully. Download the `NEXUS-ENGINE-Android-Editor-debug` artifact from [successful source build #50038106100](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100). The [source-build workflow](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml) rebuilds it from the pinned Godot source.
 
