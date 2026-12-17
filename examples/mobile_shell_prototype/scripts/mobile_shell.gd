@@ -679,5 +679,25 @@ func _create_demo_project(template: String = "3d") -> void:
 	scene_file.store_string(scene_text)
 	scene_file.close()
 
+	var metadata_dir := absolute_path.path_join(".nexus")
+	if DirAccess.make_dir_recursive_absolute(metadata_dir) != OK:
+		status_label.text = _tr("Project created, but NEXUS metadata folder could not be created.")
+		return
+	var metadata := {
+		"schema_version": 1,
+		"project_id": "nexus-" + str(Time.get_unix_time_from_system()) + "-" + str(randi()),
+		"name": project_name,
+		"engine": "godot",
+		"template": template,
+		"created_utc": Time.get_datetime_string_from_system(true),
+		"minimum_nexus_version": "0.1.0"
+	}
+	var metadata_file := FileAccess.open(metadata_dir.path_join("project.json"), FileAccess.WRITE)
+	if metadata_file == null:
+		status_label.text = _tr("Project created, but NEXUS metadata could not be written.")
+		return
+	metadata_file.store_string(JSON.stringify(metadata, "\t") + "\n")
+	metadata_file.close()
+
 	status_label.text = _tr("Created locally: ") + project_name
 	_show_page("projects")
