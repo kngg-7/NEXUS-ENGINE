@@ -21,8 +21,8 @@ jobs:
         with:
           version: "4.8.0"
           use-dotnet: false
-      - name: Compile validation tools
-        run: python -m py_compile tools/validate_project.py tools/validate_asset_manifest.py
+      - name: Compile validation and Blender tools
+        run: python -m py_compile tools/validate_project.py tools/validate_asset_manifest.py tools/blender/export_glb_with_manifest.py
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate starter project structure
