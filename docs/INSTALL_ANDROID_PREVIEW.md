@@ -26,7 +26,7 @@ The application ID is `com.nexus.engine.preview`.
 
 - Launch, rotate the device, and navigate between Home, Editor, Projects, Assets, and Settings.
 - Create one 2D project and one 3D project.
-- Open the Editor sandbox, add multiple cubes, tap to select, drag to orbit, pinch to zoom, and test Move/Rotate/Scale on X/Y/Z.
+- Open the Editor sandbox, add multiple cubes, tap to select, one-finger drag to orbit, two-finger drag to pan, pinch to zoom, and test Move/Rotate/Scale on X/Y/Z.
 - Check memory use, responsiveness, crashes, and thermal behavior after several minutes.
 
 Record the exact device model and Android version, and report any crash or control that does not respond.
