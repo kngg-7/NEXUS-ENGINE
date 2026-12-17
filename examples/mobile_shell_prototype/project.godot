@@ -1,0 +1,15 @@
+; NEXUS Engine mobile editor shell prototype
+config_version=5
+
+[application]
+config/name="NEXUS ENGINE Mobile Shell"
+run/main_scene="res://scenes/main.tscn"
+
+[display]
+window/size/viewport_width=900
+window/size/viewport_height=1600
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
