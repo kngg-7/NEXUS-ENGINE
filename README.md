@@ -4,7 +4,7 @@
 
 NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from Android, with a companion desktop workflow and optional AI-assisted creation tools.
 
-> Status: **Pre-production / architecture phase.** This repository is a project foundation, not yet a working game engine. No Android APK or playable editor is available yet.
+ > Status: **Early prototype foundation.** The repository now includes a Godot 4.8 starter project, a structural validator, and CI checks. It is still not a complete engine or NEXUS Android editor; no NEXUS APK is available yet.
 
 ## Product principles
 
@@ -24,6 +24,21 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - Scripting: retain the engine's supported scripting workflow and add visual scripting only as a separately scoped feature.
 - Rendering: select renderer per device capability; provide scalable quality presets and a compatibility path.
 - AI authoring: structured project plans and validated editor actions, with human review, undo, and version history.
+
+## Current prototype assets
+
+- `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
+- `tools/validate_project.py` — dependency-free structural project checker.
+- `.github/workflows/validate.yml` — Python syntax and starter-project validation on pushes and pull requests.
+- `docs/GODOT_ANDROID_FEASIBILITY.md` — updated Godot 4.8 Android and GABE feasibility review.
+
+Run the structural check from the repository root:
+
+```bash
+python tools/validate_project.py examples/blank_3d
+```
+
+This check does not replace importing and running the project in Godot on a real device.
 
 ## Planned milestones
 
