@@ -6,7 +6,14 @@
 
 تم بناء تطبيق محرر Godot Android باسم NEXUS بنجاح. يمكنك تنزيله من [بناء المحرر الكامل](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100) عبر Artifact باسم **NEXUS-ENGINE-Android-Editor-debug**. يوجد أيضاً قالب مشروع 3D وإضافة محرر Godot.
 
-## تنزيل النسخة التجريبية
+## تنزيل محرر NEXUS الكامل
+
+1. افتح [بناء المحرر الكامل الناجح](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50038106100).
+2. من قسم **Artifacts** نزّل **NEXUS-ENGINE-Android-Editor-debug**.
+3. فك ضغط الملف وثبّت APK الموجود بداخله.
+4. هذه نسخة Godot Android Editor بعلامة NEXUS. افتح منها مشروع Godot موجوداً أو استورد قالب NEXUS بعد تنزيله.
+
+## تنزيل الواجهة التجريبية والقوالب
 
 1. افتح [بناء Android Preview الناجح](https://github.com/kngg-7/NEXUS-ENGINE/actions/runs/50039053749).
 2. انزل إلى قسم **Artifacts**.
@@ -16,7 +23,8 @@
 
 ## تنبيه مهم
 
-- نسخة Shell للتجربة فقط، وليست المحرر النهائي.
-- لا تستخدمها لنشر ألعاب أو مشاريع إنتاجية.
+- محرر NEXUS الكامل وShell كلاهما نسختا Debug للتجربة، وليستا إصدار متجر.
+- ملف Shell منفصل عن محرر Godot؛ لا تخلط بينهما.
+- لا تستخدم أيّاً منهما لنشر ألعاب أو مشاريع إنتاجية.
 - ملفات Artifacts المؤقتة تنتهي صلاحيتها بعد 14 يوماً. راجع [سجل بناء النسخ الأحدث](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-preview.yml).
 - لا تثبّت نسخة محرر المصدر قبل أن يظهر Artifact باسم **NEXUS-ENGINE-Android-Editor-debug** في [مسار بناء المحرر الكامل](https://github.com/kngg-7/NEXUS-ENGINE/actions/workflows/android-editor-source.yml).
