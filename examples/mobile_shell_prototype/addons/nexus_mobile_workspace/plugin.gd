@@ -7,7 +7,7 @@ var ui_language := "en"
 
 
 const AR_TRANSLATIONS := {
-	"NEXUS WORKSPACE": "مساحة عمل NEXUS",
+	"Q WORKSPACE": "مساحة عمل Q",
 	"Quick scene actions": "أدوات سريعة للمشهد",
 	"Create 3D Scene": "إنشاء مشهد 3D",
 	"Create 2D Scene": "إنشاء مشهد 2D",
@@ -27,7 +27,7 @@ const AR_TRANSLATIONS := {
 	"A scene is already open. Save or close it before creating a new one.": "يوجد مشهد مفتوح بالفعل. احفظه أو أغلقه قبل إنشاء مشهد جديد.",
 	"Could not create the scenes folder.": "تعذّر إنشاء مجلد المشاهد.",
 	"Created a starter 3D scene: ": "تم إنشاء مشهد ثلاثي الأبعاد: ",
-	"Open a scene before using NEXUS tools.": "افتح مشهداً قبل استخدام أدوات NEXUS.",
+	"Open a scene before using Q tools.": "افتح مشهداً قبل استخدام أدوات Q.",
 	"This action requires a 3D scene.": "يتطلب هذا الإجراء مشهداً ثلاثي الأبعاد.",
 	"Added a cube. Use Undo to reverse this action.": "تمت إضافة مكعب. استخدم التراجع لإلغاء العملية.",
 	"Added a camera to the active scene.": "تمت إضافة كاميرا إلى المشهد الحالي.",
@@ -38,9 +38,9 @@ const AR_TRANSLATIONS := {
 	"Scene saved.": "تم حفظ المشهد.",
 	"Save failed. Save the scene once from the editor first.": "فشل الحفظ. احفظ المشهد أولاً من المحرر.",
 	"Starting the main scene.": "جارٍ تشغيل المشهد الرئيسي.",
-	"Undid the last NEXUS action.": "تم التراجع عن آخر عملية في NEXUS.",
+	"Undid the last Q action.": "تم التراجع عن آخر عملية في Q.",
 	"Nothing to undo.": "لا توجد عملية للتراجع عنها.",
-	"Redid the last NEXUS action.": "تمت إعادة آخر عملية في NEXUS.",
+	"Redid the last Q action.": "تمت إعادة آخر عملية في Q.",
 	"Nothing to redo.": "لا توجد عملية لإعادتها."
 }
 
@@ -53,12 +53,12 @@ func _enter_tree() -> void:
 	ui_language = "ar" if OS.get_locale_language().begins_with("ar") or OS.get_cmdline_user_args().has("--smoke-arabic") else "en"
 	dock = VBoxContainer.new()
 	dock.layout_direction = Control.LAYOUT_DIRECTION_RTL if ui_language == "ar" else Control.LAYOUT_DIRECTION_LTR
-	dock.name = "NexusMobileWorkspace"
+	dock.name = "QMobileWorkspace"
 	dock.custom_minimum_size = Vector2(230, 0)
 	dock.add_theme_constant_override("separation", 10)
 
 	var title := Label.new()
-	title.text = _tr("NEXUS WORKSPACE")
+	title.text = _tr("Q WORKSPACE")
 	title.add_theme_font_size_override("font_size", 18)
 	dock.add_child(title)
 
@@ -176,11 +176,11 @@ func _add_2d_shape() -> void:
 	if root == null:
 		return
 	var shape := Polygon2D.new()
-	shape.name = "NexusShape2D"
+	shape.name = "QShape2D"
 	shape.polygon = PackedVector2Array([Vector2(-90, -60), Vector2(90, -60), Vector2(90, 60), Vector2(-90, 60)])
 	shape.color = Color("#72E0B2")
 	shape.position = Vector2(320, 220)
-	_add_node_with_undo(root, shape, "NEXUS: Add 2D Shape")
+	_add_node_with_undo(root, shape, "Q: Add 2D Shape")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(shape)
 	status_label.text = _tr("Added a 2D shape. Undo is available.")
@@ -189,7 +189,7 @@ func _add_2d_shape() -> void:
 func _get_3d_scene_root() -> Node3D:
 	var root := EditorInterface.get_edited_scene_root()
 	if root == null:
-		status_label.text = _tr("Open a scene before using NEXUS tools.")
+		status_label.text = _tr("Open a scene before using Q tools.")
 		return null
 	if not root is Node3D:
 		status_label.text = _tr("This action requires a 3D scene.")
@@ -202,10 +202,10 @@ func _add_cube() -> void:
 	if root == null:
 		return
 	var cube := MeshInstance3D.new()
-	cube.name = "NexusCube"
+	cube.name = "QCube"
 	cube.mesh = BoxMesh.new()
 	cube.position = Vector3(0, 0.5, 0)
-	_add_node_with_undo(root, cube, "NEXUS: Add 3D Cube")
+	_add_node_with_undo(root, cube, "Q: Add 3D Cube")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(cube)
 	status_label.text = _tr("Added a cube. Use Undo to reverse this action.")
@@ -216,10 +216,10 @@ func _add_camera() -> void:
 	if root == null:
 		return
 	var camera := Camera3D.new()
-	camera.name = "NexusCamera"
+	camera.name = "QCamera"
 	camera.position = Vector3(0, 3, 8)
 	camera.rotation_degrees = Vector3(-20, 0, 0)
-	_add_node_with_undo(root, camera, "NEXUS: Add Camera")
+	_add_node_with_undo(root, camera, "Q: Add Camera")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(camera)
 	status_label.text = _tr("Added a camera to the active scene.")
@@ -230,9 +230,9 @@ func _add_light() -> void:
 	if root == null:
 		return
 	var light := DirectionalLight3D.new()
-	light.name = "NexusDirectionalLight"
+	light.name = "QDirectionalLight"
 	light.rotation_degrees = Vector3(-45, -30, 0)
-	_add_node_with_undo(root, light, "NEXUS: Add Directional Light")
+	_add_node_with_undo(root, light, "Q: Add Directional Light")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(light)
 	status_label.text = _tr("Added a directional light.")
@@ -245,7 +245,7 @@ func _move_selection_x() -> void:
 	for node in selected:
 		if node is Node3D:
 			if not changed:
-				undo_redo.create_action("NEXUS: Move selection +X")
+				undo_redo.create_action("Q: Move selection +X")
 			changed = true
 			var target := (node as Node3D).position + Vector3(0.5, 0, 0)
 			undo_redo.add_do_property(node, "position", target)
@@ -293,7 +293,7 @@ func _undo_action() -> void:
 	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
 	if history != null and history.has_undo():
 		history.undo()
-		status_label.text = _tr("Undid the last NEXUS action.")
+		status_label.text = _tr("Undid the last Q action.")
 	else:
 		status_label.text = _tr("Nothing to undo.")
 
@@ -306,7 +306,7 @@ func _redo_action() -> void:
 	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
 	if history != null and history.has_redo():
 		history.redo()
-		status_label.text = _tr("Redid the last NEXUS action.")
+		status_label.text = _tr("Redid the last Q action.")
 	else:
 		status_label.text = _tr("Nothing to redo.")
 
@@ -316,24 +316,24 @@ func _run_plugin_2d_smoke_test() -> void:
 	await get_tree().process_frame
 	var root := EditorInterface.get_edited_scene_root() as Node2D
 	if root == null:
-		push_error("NEXUS plugin 2D smoke test could not open its scene.")
+		push_error("Q plugin 2D smoke test could not open its scene.")
 		get_tree().quit(1)
 		return
 	_add_2d_shape()
-	var shape := root.get_node_or_null("NexusShape2D") as Polygon2D
+	var shape := root.get_node_or_null("QShape2D") as Polygon2D
 	if shape == null:
-		push_error("NEXUS plugin 2D smoke test failed to add a shape.")
+		push_error("Q plugin 2D smoke test failed to add a shape.")
 		get_tree().quit(1)
 		return
 	_undo_action()
-	var removed := root.get_node_or_null("NexusShape2D") == null
+	var removed := root.get_node_or_null("QShape2D") == null
 	_redo_action()
-	var restored := root.get_node_or_null("NexusShape2D") is Polygon2D
+	var restored := root.get_node_or_null("QShape2D") is Polygon2D
 	if not removed or not restored:
-		push_error("NEXUS plugin 2D undo/redo smoke test failed.")
+		push_error("Q plugin 2D undo/redo smoke test failed.")
 		get_tree().quit(1)
 	else:
-		print("NEXUS_PLUGIN_2D_SMOKE_OK")
+		print("Q_PLUGIN_2D_SMOKE_OK")
 		get_tree().quit(0)
 
 
@@ -342,13 +342,13 @@ func _run_plugin_smoke_test() -> void:
 	await get_tree().process_frame
 	var root := EditorInterface.get_edited_scene_root() as Node3D
 	if root == null:
-		push_error("NEXUS plugin smoke test could not open its 3D scene.")
+		push_error("Q plugin smoke test could not open its 3D scene.")
 		get_tree().quit(1)
 		return
 	_add_cube()
-	var cube := root.get_node_or_null("NexusCube") as MeshInstance3D
+	var cube := root.get_node_or_null("QCube") as MeshInstance3D
 	if cube == null:
-		push_error("NEXUS plugin smoke test failed to add a cube.")
+		push_error("Q plugin smoke test failed to add a cube.")
 		get_tree().quit(1)
 		return
 	var initial_x := cube.position.x
@@ -359,8 +359,8 @@ func _run_plugin_smoke_test() -> void:
 	_redo_action()
 	var redone_x := cube.position.x
 	if is_equal_approx(initial_x, moved_x) or not is_equal_approx(initial_x, undone_x) or not is_equal_approx(moved_x, redone_x):
-		push_error("NEXUS plugin undo/redo smoke test failed.")
+		push_error("Q plugin undo/redo smoke test failed.")
 		get_tree().quit(1)
 	else:
-		print("NEXUS_PLUGIN_SMOKE_OK")
+		print("Q_PLUGIN_SMOKE_OK")
 		get_tree().quit(0)
