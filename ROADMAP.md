@@ -20,7 +20,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 ## Phase 1 — Android editor proof of concept
 
 - [x] Create an initial mobile navigation shell prototype.
-- [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
+- [x] Generate local 2D and 3D starter projects with versioned NEXUS metadata; validate both generated projects with Godot in CI.
+- [x] Define and validate the versioned NEXUS project metadata format.
 - [x] Add a 3D sandbox viewport with object creation, selection, orbit, two-finger pan, pinch zoom, and axis-based transforms.
 - [x] Add Arabic/English shell localization with RTL layout and locale-aware editor addon labels.
 - [x] Add a Godot editor plugin with 2D/3D scene creation, 2D shapes, 3D objects/lights/cameras, inspect, save, run, and undo/redo actions.
