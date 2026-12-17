@@ -217,13 +217,13 @@ func _run_plugin_smoke_test() -> void:
 	var root := EditorInterface.get_edited_scene_root() as Node3D
 	if root == null:
 		push_error("NEXUS plugin smoke test could not open its 3D scene.")
-		get_tree().quit()
+		get_tree().quit(1)
 		return
 	_add_cube()
 	var cube := root.get_node_or_null("NexusCube") as MeshInstance3D
 	if cube == null:
 		push_error("NEXUS plugin smoke test failed to add a cube.")
-		get_tree().quit()
+		get_tree().quit(1)
 		return
 	var initial_x := cube.position.x
 	_move_selection_x()
@@ -234,6 +234,7 @@ func _run_plugin_smoke_test() -> void:
 	var redone_x := cube.position.x
 	if is_equal_approx(initial_x, moved_x) or not is_equal_approx(initial_x, undone_x) or not is_equal_approx(moved_x, redone_x):
 		push_error("NEXUS plugin undo/redo smoke test failed.")
+		get_tree().quit(1)
 	else:
 		print("NEXUS_PLUGIN_SMOKE_OK")
-	get_tree().quit()
+		get_tree().quit(0)
