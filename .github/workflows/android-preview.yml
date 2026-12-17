@@ -7,6 +7,10 @@ on:
       - "examples/mobile_shell_prototype/**"
       - ".github/workflows/android-preview.yml"
 
+concurrency:
+  group: nexus-android-preview-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
