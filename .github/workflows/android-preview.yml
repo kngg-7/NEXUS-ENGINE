@@ -71,3 +71,18 @@ jobs:
           path: build/NEXUS-Mobile-Shell-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Package NEXUS editor addon
+        run: |
+          mkdir -p build/addon/addons
+          cp -R examples/mobile_shell_prototype/addons/nexus_mobile_workspace build/addon/addons/
+          cp docs/NEXUS_MOBILE_WORKSPACE_PLUGIN.md build/addon/README.md
+          (cd build/addon && zip -r ../NEXUS-Mobile-Workspace-addon.zip addons README.md)
+
+      - name: Upload NEXUS editor addon
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NEXUS-Mobile-Workspace-addon
+          path: build/NEXUS-Mobile-Workspace-addon.zip
+          if-no-files-found: error
+          retention-days: 14
