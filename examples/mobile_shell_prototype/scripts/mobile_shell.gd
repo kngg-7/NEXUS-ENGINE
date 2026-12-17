@@ -93,6 +93,9 @@ var touch_start := Vector2.ZERO
 var pending_pick := false
 var pending_pick_position := Vector2.ZERO
 var active_touches: Dictionary = {}
+var active_project_path := ""
+var active_project_name := ""
+var active_project_template := "3d"
 
 
 func _tr(value: String) -> String:
@@ -267,9 +270,26 @@ func _add_projects_page() -> void:
 
 
 func _show_project_details(project_path: String) -> void:
+	var metadata_path := project_path.path_join(".nexus/project.json")
+	var metadata_file := FileAccess.open(metadata_path, FileAccess.READ)
+	if metadata_file != null:
+		var parsed: Variant = JSON.parse_string(metadata_file.get_as_text())
+		metadata_file.close()
+		if parsed is Dictionary:
+			active_project_template = str(parsed.get("template", "3d"))
+	active_project_path = project_path
+	active_project_name = project_path.get_file()
 	_show_page("project_details")
-	_add_heading("Project details", project_path)
-	_add_card("Editor connection pending", "The project exists locally and has a project.godot file. Opening it in the integrated scene editor is not implemented yet.", "Back to projects", _show_page.bind("projects"))
+	_add_heading("Project details", active_project_name)
+	_add_text(project_path)
+	_add_card("Open project", "Open the saved project in Q's touch editor.", "Open editor", _open_active_project)
+	_add_card("Back to projects", "Return to your local projects.", "Projects", _show_page.bind("projects"))
+
+
+func _open_active_project() -> void:
+	if active_project_path.is_empty():
+		return
+	_show_page("editor")
 
 
 
@@ -399,6 +419,7 @@ func _add_editor_page() -> void:
 	_add_editor_button(controls, "Add cube", _editor_add_cube)
 	_add_editor_button(controls, "Delete", _editor_delete_selected)
 	_add_editor_button(controls, "Reset", _editor_reset_scene)
+	_add_editor_button(controls, "Save", _editor_save_project)
 
 	editor_selection_label = Label.new()
 	editor_selection_label.text = _tr("Selected: none")
@@ -432,7 +453,108 @@ func _add_editor_page() -> void:
 	else:
 		_add_text("Tap to select • Drag to orbit • Pinch to zoom. Choose Move, Rotate or Scale, then select X, Y or Z.")
 		controls.add_child(_make_editor_spacer())
-	_editor_reset_scene()
+	_editor_create_world()
+	if active_project_path.is_empty():
+		_editor_reset_scene()
+	else:
+		_editor_load_project()
+
+
+func _editor_create_world() -> void:
+	editor_scene_root = Node3D.new()
+	editor_scene_root.name = "QSceneRoot"
+	editor_viewport.add_child(editor_scene_root)
+	var world_environment := WorldEnvironment.new()
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color("#9BC9E8")
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color("#FFFFFF")
+	environment.ambient_light_energy = 0.8
+	world_environment.environment = environment
+	editor_viewport.add_child(world_environment)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-48, -32, 0)
+	sun.light_energy = 1.2
+	editor_viewport.add_child(sun)
+	editor_camera_pivot = Node3D.new()
+	editor_viewport.add_child(editor_camera_pivot)
+	editor_camera = Camera3D.new()
+	editor_camera.position = Vector3(0, 3.2, 7.5)
+	editor_camera.look_at(Vector3.ZERO, Vector3.UP)
+	editor_camera_pivot.add_child(editor_camera)
+	editor_camera.current = true
+
+
+func _editor_load_project() -> void:
+	var data_path := active_project_path.path_join("scenes/q_scene.json")
+	if not FileAccess.file_exists(data_path):
+		_editor_reset_scene()
+		return
+	var file := FileAccess.open(data_path, FileAccess.READ)
+	if file == null:
+		_editor_reset_scene()
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		_editor_reset_scene()
+		return
+	var entries: Variant = parsed.get("objects", [])
+	if not entries is Array:
+		_editor_reset_scene()
+		return
+	editor_objects.clear()
+	editor_cube_count = 0
+	for entry in entries:
+		if not entry is Dictionary:
+			continue
+		_editor_add_cube()
+		var object := editor_objects.back()
+		object.name = str(entry.get("name", object.name))
+		object.position = _json_to_vector3(entry.get("position", [0.0, 0.5, 0.0]), Vector3(0, 0.5, 0))
+		object.rotation_degrees = _json_to_vector3(entry.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
+		object.scale = _json_to_vector3(entry.get("scale", [1.0, 1.0, 1.0]), Vector3.ONE)
+	if editor_objects.is_empty():
+		selected_object = null
+		editor_selection_label.text = _tr("Selected: none")
+		_editor_update_slider()
+	else:
+		_editor_select_object(editor_objects[0])
+	status_label.text = _tr("Opened project: ") + active_project_name
+
+
+func _json_to_vector3(value: Variant, fallback: Vector3) -> Vector3:
+	if value is Array and value.size() >= 3:
+		return Vector3(float(value[0]), float(value[1]), float(value[2]))
+	return fallback
+
+
+func _editor_save_project() -> void:
+	if active_project_path.is_empty():
+		status_label.text = _tr("Create or open a project before saving.")
+		return
+	var objects: Array[Dictionary] = []
+	for object in editor_objects:
+		if not is_instance_valid(object):
+			continue
+		objects.append({
+			"name": object.name,
+			"position": [object.position.x, object.position.y, object.position.z],
+			"rotation": [object.rotation_degrees.x, object.rotation_degrees.y, object.rotation_degrees.z],
+			"scale": [object.scale.x, object.scale.y, object.scale.z]
+		})
+	var scenes_dir := active_project_path.path_join("scenes")
+	if DirAccess.make_dir_recursive_absolute(scenes_dir) != OK:
+		status_label.text = _tr("Could not prepare the scenes folder.")
+		return
+	var file := FileAccess.open(scenes_dir.path_join("q_scene.json"), FileAccess.WRITE)
+	if file == null:
+		status_label.text = _tr("Could not save the scene.")
+		return
+	file.store_string(JSON.stringify({"version": 1, "objects": objects}, "\t") + "\n")
+	file.close()
+	status_label.text = _tr("Saved: ") + active_project_name
 
 
 func _make_editor_spacer() -> Control:
