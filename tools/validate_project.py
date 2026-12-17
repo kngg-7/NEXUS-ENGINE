@@ -13,6 +13,31 @@ def fail(message: str) -> int:
     return 1
 
 
+
+def validate_nexus_metadata(project_dir: Path) -> list[str]:
+    metadata_file = project_dir / ".nexus" / "project.json"
+    if not metadata_file.exists():
+        return []
+    try:
+        import json
+        metadata = json.loads(metadata_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"Invalid NEXUS metadata JSON: {exc}"]
+    if not isinstance(metadata, dict):
+        return ["NEXUS metadata must be a JSON object."]
+    errors: list[str] = []
+    if metadata.get("schema_version") != 1:
+        errors.append("NEXUS metadata schema_version must be 1.")
+    for field in ("project_id", "name", "engine", "template", "created_utc", "minimum_nexus_version"):
+        if not isinstance(metadata.get(field), str) or not metadata[field].strip():
+            errors.append(f"NEXUS metadata '{field}' must be a non-empty string.")
+    if metadata.get("engine") != "godot":
+        errors.append("NEXUS metadata engine must be 'godot'.")
+    if metadata.get("template") not in ("2d", "3d"):
+        errors.append("NEXUS metadata template must be '2d' or '3d'.")
+    return errors
+
+
 def validate(project_dir: Path) -> int:
     project_file = project_dir / "project.godot"
     if not project_file.is_file():
@@ -39,6 +64,10 @@ def validate(project_dir: Path) -> int:
 
     if missing:
         return fail("Missing scene resources:\n  " + "\n  ".join(missing))
+
+    metadata_errors = validate_nexus_metadata(project_dir)
+    if metadata_errors:
+        return fail("Invalid NEXUS project metadata:\n  " + "\n  ".join(metadata_errors))
 
     print(f"PASS: {project_dir}")
     print(f"  Main scene: res://{main_scene.relative_to(project_dir)}")
