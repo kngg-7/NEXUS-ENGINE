@@ -34,3 +34,5 @@ jobs:
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit
       - name: Run mobile shell smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5
+      - name: Run scene editor sandbox smoke test
+        run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor
