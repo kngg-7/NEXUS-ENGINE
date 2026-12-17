@@ -30,7 +30,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
 - [x] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source (debug artifact; physical-device validation pending).
 - [ ] Install the APK and validate the shell on a physical Android phone.
-- [ ] Integrate the NEXUS Mobile Workspace addon into a starter project template and test it inside the branded Android editor.
+- [x] Integrate the NEXUS Mobile Workspace addon into the 3D starter project template.
+- [ ] Test the addon inside the branded Android editor on a physical device.
 - [ ] Verify project open/save, GLB import, run, and export on a physical Android phone.
 
 - [ ] Launch a NEXUS project browser on Android.
