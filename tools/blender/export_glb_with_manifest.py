@@ -44,6 +44,9 @@ def main() -> int:
     output = (repo_root / args.output).resolve()
     manifest_path = (repo_root / args.manifest).resolve()
 
+    if repo_root not in manifest_path.parents or manifest_path.suffix.lower() != ".json":
+        print("ERROR: manifest must be a JSON file inside the repository.")
+        return 2
     if not args.redistribution_allowed:
         print("ERROR: pass --redistribution-allowed only after verifying the license permits redistribution.")
         return 2
