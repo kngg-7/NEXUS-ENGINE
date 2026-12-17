@@ -52,9 +52,9 @@ jobs:
 
       - name: Build Godot Android editor native binaries
         working-directory: godot-src
-        env:
-          ANDROID_NDK_ROOT: ${{ env.ANDROID_HOME }}/ndk/29.0.14206865
         run: |
+          export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/29.0.14206865"
+          export ANDROID_NDK_HOME="$ANDROID_NDK_ROOT"
           scons platform=android arch=arm64 production=yes target=editor generate_android_binaries=yes -j4
 
       - name: Package NEXUS Android editor APK
