@@ -108,6 +108,8 @@ func _enter_tree() -> void:
 		call_deferred("_run_plugin_2d_smoke_test")
 	elif OS.get_cmdline_user_args().has("--smoke-plugin"):
 		call_deferred("_run_plugin_smoke_test")
+	elif OS.get_cmdline_user_args().has("--smoke-ai-ui"):
+		call_deferred("_run_ai_ui_smoke_test")
 
 
 func _exit_tree() -> void:
@@ -225,6 +227,23 @@ func _on_ai_request_completed(result: int, response_code: int, _headers: PackedS
 	var message = parsed["choices"][0].get("message", {})
 	ai_output.text = str(message.get("content", "No text returned."))
 	status_label.text = _tr("AI response received. Review it; Q never applies generated changes automatically.")
+
+
+
+func _run_ai_ui_smoke_test() -> void:
+	if ai_endpoint_input == null or ai_model_input == null or ai_prompt_input == null or ai_output == null or ai_request == null:
+		push_error("Q AI UI smoke test failed: required controls were not created.")
+		get_tree().quit(1)
+		return
+	if ai_endpoint_input.text.is_empty() or ai_model_input.text.is_empty():
+		push_error("Q AI UI smoke test failed: endpoint or model default is empty.")
+		get_tree().quit(1)
+		return
+	if not ai_output.editable == false:
+		push_error("Q AI UI smoke test failed: response panel must be review-only.")
+		get_tree().quit(1)
+	print("Q_AI_UI_SMOKE_OK")
+	get_tree().quit(0)
 
 
 func _create_3d_scene() -> void:
