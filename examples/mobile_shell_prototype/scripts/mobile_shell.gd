@@ -68,7 +68,17 @@ const AR_TRANSLATIONS := {
 	"Switch language": "تبديل اللغة",
 	"Arabic": "العربية",
 	"English": "الإنجليزية",
-	"Current language: ": "اللغة الحالية: "
+	"Current language: ": "اللغة الحالية: ",
+	"Open project": "فتح المشروع",
+	"Open the saved project in Q's touch editor.": "افتح المشروع المحفوظ في محرر Q باللمس.",
+	"Back to projects": "العودة إلى المشاريع",
+	"Return to your local projects.": "ارجع إلى مشاريعك المحلية.",
+	"Save": "حفظ",
+	"Opened project: ": "تم فتح المشروع: ",
+	"Saved: ": "تم الحفظ: ",
+	"Create or open a project before saving.": "أنشئ مشروعاً أو افتحه قبل الحفظ.",
+	"Could not prepare the scenes folder.": "تعذّر تجهيز مجلد المشاهد.",
+	"Could not save the scene.": "تعذّر حفظ المشهد."
 }
 
 
@@ -481,8 +491,8 @@ func _editor_create_world() -> void:
 	editor_viewport.add_child(editor_camera_pivot)
 	editor_camera = Camera3D.new()
 	editor_camera.position = Vector3(0, 3.2, 7.5)
-	editor_camera.look_at(Vector3.ZERO, Vector3.UP)
 	editor_camera_pivot.add_child(editor_camera)
+	editor_camera.look_at(Vector3.ZERO, Vector3.UP)
 	editor_camera.current = true
 
 
