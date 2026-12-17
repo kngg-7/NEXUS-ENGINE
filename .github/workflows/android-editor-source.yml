@@ -7,6 +7,10 @@ on:
       - ".github/workflows/android-editor-source.yml"
       - "tools/brand_godot_android_editor.py"
 
+concurrency:
+  group: nexus-source-editor-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
