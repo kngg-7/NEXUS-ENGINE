@@ -6,8 +6,9 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 - [x] Create the project repository.
 - [ ] Record product requirements and non-goals.
-- [ ] Audit Godot 4.x upstream Android editor capabilities, build requirements, and license obligations.
-- [ ] Select and pin an upstream revision.
+- [x] Audit Godot 4.x upstream Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
+- [ ] Build the unmodified Godot 4.8 Android editor from source and record reproducible build requirements.
+- [ ] Select and pin an exact upstream commit after the source-build baseline succeeds.
 - [ ] Establish reproducible build instructions and CI checks.
 - [ ] Define a small Android device test matrix.
 
