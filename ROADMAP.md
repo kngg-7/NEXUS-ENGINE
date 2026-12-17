@@ -22,7 +22,9 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Create an initial mobile navigation shell prototype.
 - [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
 - [x] Add a 3D sandbox viewport with object creation, selection, orbit, two-finger pan, pinch zoom, and axis-based transforms.
-- [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, and run actions.
+- [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, run, and undo/redo actions.
+- [x] Add a NEXUS 3D starter template with the addon enabled and validate import/run in CI.
+- [x] Package the starter template and addon as separate downloadable workflow artifacts.
 - [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
 - [ ] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source.
 - [ ] Install the APK and validate the shell on a physical Android phone.
