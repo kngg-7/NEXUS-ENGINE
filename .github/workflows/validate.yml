@@ -3,6 +3,13 @@ name: Validate NEXUS starter projects
 on:
   push:
     branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "examples/**"
+      - "templates/**"
+      - "assets/**"
+      - ".github/workflows/validate.yml"
   pull_request:
   workflow_dispatch:
 
