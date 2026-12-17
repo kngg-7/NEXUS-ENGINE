@@ -80,7 +80,7 @@ jobs:
         run: |
           mkdir -p build/addon/addons
           cp -R examples/mobile_shell_prototype/addons/nexus_mobile_workspace build/addon/addons/
-          cp docs/Q_MOBILE_WORKSPACE_PLUGIN.md build/addon/README.md
+          cp docs/NEXUS_MOBILE_WORKSPACE_PLUGIN.md build/addon/README.md
           (cd build/addon && zip -r ../Q-Mobile-Workspace-addon.zip addons README.md)
 
       - name: Upload Q editor addon
