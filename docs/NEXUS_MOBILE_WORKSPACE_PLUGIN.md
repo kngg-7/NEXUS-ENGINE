@@ -6,7 +6,8 @@ This addon is an early editor-side integration experiment for Godot 4.8.
 
 When the project is opened in the Godot editor, the **NEXUS Mobile Workspace** dock appears with large controls to:
 
-- Add a 3D cube to the active 3D scene.
+- Create and save a starter 3D scene with a camera, directional light, and cube.
+- Add more 3D cubes to the active scene.
 - Add a camera.
 - Add a directional light.
 - Move selected 3D nodes along the X axis.
