@@ -1,4 +1,4 @@
-name: Validate NEXUS starter projects
+name: Validate Q starter projects
 
 on:
   push:
@@ -46,9 +46,9 @@ jobs:
         run: godot --headless --editor --path examples/blank_3d --quit
       - name: Import mobile shell prototype in Godot
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit
-      - name: Import NEXUS 3D starter template
+      - name: Import Q 3D starter template
         run: godot --headless --editor --path templates/nexus_3d_starter --quit
-      - name: Run NEXUS 3D starter template
+      - name: Run Q 3D starter template
         run: godot --headless --path templates/nexus_3d_starter --quit-after 5
       - name: Import and smoke-test device benchmark
         run: |
@@ -60,9 +60,9 @@ jobs:
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor
       - name: Run Arabic RTL UI smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor --smoke-arabic
-      - name: Test NEXUS 3D editor plugin and undo/redo
+      - name: Test Q 3D editor plugin and undo/redo
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin --smoke-arabic
-      - name: Test NEXUS 2D editor plugin
+      - name: Test Q 2D editor plugin
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin-2d --smoke-arabic
       - name: Test local 2D and 3D project creation
         shell: bash
@@ -70,9 +70,9 @@ jobs:
         run: |
           output="$(timeout 60s godot --headless --path examples/mobile_shell_prototype --quit-after 30 -- --smoke-create-projects)"
           echo "$output"
-          data_dir="$(echo "$output" | grep '^NEXUS_USER_DATA_DIR=' | tail -n 1 | cut -d= -f2-)"
+          data_dir="$(echo "$output" | grep '^Q_USER_DATA_DIR=' | tail -n 1 | cut -d= -f2-)"
           test -n "$data_dir"
-          python tools/validate_project.py "$data_dir/NEXUSProjects/First2DProject"
-          python tools/validate_project.py "$data_dir/NEXUSProjects/First3DProject"
-          godot --headless --editor --path "$data_dir/NEXUSProjects/First2DProject" --quit
-          godot --headless --editor --path "$data_dir/NEXUSProjects/First3DProject" --quit
+          python tools/validate_project.py "$data_dir/QProjects/First2DProject"
+          python tools/validate_project.py "$data_dir/QProjects/First3DProject"
+          godot --headless --editor --path "$data_dir/QProjects/First2DProject" --quit
+          godot --headless --editor --path "$data_dir/QProjects/First3DProject" --quit
