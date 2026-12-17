@@ -21,12 +21,16 @@ var editor_selection_label: Label
 var editor_transform_mode := "move"
 var editor_axis := 0
 var editor_cube_count := 0
+var editor_objects: Array[Node3D] = []
 var touch_start := Vector2.ZERO
 
 
 func _ready() -> void:
 	_build_shell()
-	_show_page("home")
+	if OS.get_cmdline_user_args().has("--smoke-editor"):
+		_show_page("editor")
+	else:
+		_show_page("home")
 
 
 func _build_shell() -> void:
@@ -365,6 +369,7 @@ func _editor_add_cube() -> void:
 	cube_root.add_child(body)
 	editor_scene_root.add_child(cube_root)
 	cube_root.set_meta("base_color", base_color)
+	editor_objects.append(cube_root)
 	_editor_select_object(cube_root)
 
 
@@ -492,6 +497,7 @@ func _editor_delete_selected() -> void:
 	if selected_object == null or not is_instance_valid(selected_object):
 		return
 	selected_object.queue_free()
+	editor_objects.erase(selected_object)
 	selected_object = null
 	editor_selection_label.text = "Selected: none"
 	_editor_update_slider()
@@ -500,9 +506,10 @@ func _editor_delete_selected() -> void:
 func _editor_reset_scene() -> void:
 	if editor_scene_root == null:
 		return
-	for child in editor_scene_root.get_children():
-		if child is Node3D and child != editor_camera_pivot and child is not WorldEnvironment and child is not DirectionalLight3D and child is not MeshInstance3D:
-			child.queue_free()
+	for object in editor_objects:
+		if is_instance_valid(object):
+			object.queue_free()
+	editor_objects.clear()
 	editor_cube_count = 0
 	selected_object = null
 	_editor_add_cube()
