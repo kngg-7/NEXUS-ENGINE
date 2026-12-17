@@ -13,6 +13,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: nexus-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
