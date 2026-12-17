@@ -34,7 +34,8 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - `addons/nexus_mobile_workspace/` — an editor-side Godot plugin for creating starter 2D/3D scenes, adding shapes and objects, inspecting selection, saving, running, and undo/redo.
 - `templates/nexus_3d_starter/` — starter 3D project with the NEXUS addon enabled; downloadable as a ZIP artifact.
 - `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
-- `tools/validate_project.py` and `tools/validate_asset_manifest.py` — project structure and asset provenance/GLB checks.
+- `.nexus/project.json` — versioned, engine-independent NEXUS project metadata; see [project format](docs/PROJECT_FORMAT.md).
+- `tools/validate_project.py` and `tools/validate_asset_manifest.py` — project structure, metadata, and asset provenance/GLB checks.
 - `assets/manifest.json` — asset provenance registry; currently empty until licensed assets are verified.
 - `tools/blender/export_glb_with_manifest.py` — Blender background export helper that registers verified source/license metadata.
 - `examples/performance_benchmark/` — repeatable device benchmark for FPS, P95/P99 frame time, memory, and render counts.
