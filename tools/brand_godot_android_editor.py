@@ -49,10 +49,9 @@ def main() -> int:
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M54,14 L88,34 L88,74 L54,94 L20,74 L20,34 Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#000000"
-        android:strokeWidth="8" android:strokeLineCap="round"
-        android:pathData="M38,37 L70,71 M70,37 L38,71" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="10" android:strokeLineCap="round"
+        android:pathData="M36,34 L72,74 M72,34 L36,74" />
 </vector>
 """
     adaptive_icon = """<?xml version="1.0" encoding="utf-8"?>
