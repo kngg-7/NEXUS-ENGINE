@@ -23,6 +23,14 @@ var editor_axis := 0
 var editor_cube_count := 0
 var editor_objects: Array[Node3D] = []
 var touch_start := Vector2.ZERO
+var pending_pick := false
+var pending_pick_position := Vector2.ZERO
+
+
+func _physics_process(_delta: float) -> void:
+	if pending_pick:
+		pending_pick = false
+		_editor_select_at(pending_pick_position)
 
 
 func _ready() -> void:
@@ -415,14 +423,16 @@ func _on_editor_viewport_input(event: InputEvent) -> void:
 		if event.pressed:
 			touch_start = event.position
 		elif event.position.distance_to(touch_start) < 12.0:
-			_editor_select_at(event.position)
+			pending_pick_position = event.position
+			pending_pick = true
 	elif event is InputEventScreenDrag:
 		_editor_orbit(event.relative)
 	elif event is InputEventMagnifyGesture:
 		editor_camera.position.z = clampf(editor_camera.position.z / event.factor, 3.0, 18.0)
 	elif event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_editor_select_at(event.position)
+			pending_pick_position = event.position
+			pending_pick = true
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			editor_camera.position.z = maxf(3.0, editor_camera.position.z - 0.6)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
