@@ -38,6 +38,10 @@ jobs:
         run: godot --headless --editor --path templates/nexus_3d_starter --quit
       - name: Run NEXUS 3D starter template
         run: godot --headless --path templates/nexus_3d_starter --quit-after 5
+      - name: Import and smoke-test device benchmark
+        run: |
+          godot --headless --editor --path examples/performance_benchmark --quit
+          godot --headless --path examples/performance_benchmark --quit-after 5
       - name: Run mobile shell smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5
       - name: Run scene editor sandbox smoke test
