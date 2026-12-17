@@ -558,7 +558,7 @@ func _editor_save_project() -> void:
 			"scale": [object.scale.x, object.scale.y, object.scale.z]
 		})
 	var scenes_dir := active_project_path.path_join("scenes")
-	if DirAccess.make_dir_recursive_absolute(scenes_dir) != OK:
+	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(scenes_dir)) != OK:
 		status_label.text = _tr("Could not prepare the scenes folder.")
 		return
 	var file := FileAccess.open(scenes_dir.path_join("q_scene.json"), FileAccess.WRITE)
@@ -881,6 +881,16 @@ func _smoke_project_editor_persistence() -> void:
 	var saved_path := active_project_path.path_join("scenes/q_scene.json")
 	if not FileAccess.file_exists(saved_path):
 		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: scene file missing after save")
+		get_tree().quit(1)
+		return
+	var runtime_scene_path := active_project_path.path_join("scenes/main.tscn")
+	if not FileAccess.file_exists(runtime_scene_path):
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: runnable Godot main scene missing")
+		get_tree().quit(1)
+		return
+	var runtime_scene := FileAccess.get_file_as_string(runtime_scene_path)
+	if not runtime_scene.contains("MeshInstance3D") or not runtime_scene.contains("Camera3D"):
+		push_error("Q_PROJECT_EDITOR_SMOKE_FAILED: runtime scene is incomplete")
 		get_tree().quit(1)
 		return
 	var saved_file := FileAccess.open(saved_path, FileAccess.READ)
