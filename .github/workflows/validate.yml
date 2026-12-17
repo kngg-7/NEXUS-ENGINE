@@ -45,3 +45,5 @@ jobs:
           test -n "$data_dir"
           python tools/validate_project.py "$data_dir/NEXUSProjects/First2DProject"
           python tools/validate_project.py "$data_dir/NEXUSProjects/First3DProject"
+          godot --headless --editor --path "$data_dir/NEXUSProjects/First2DProject" --quit
+          godot --headless --editor --path "$data_dir/NEXUSProjects/First3DProject" --quit
