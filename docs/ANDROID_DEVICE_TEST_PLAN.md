@@ -4,6 +4,10 @@
 
 Record repeatable device tests before claiming NEXUS is stable or broadly compatible.
 
+## First target device
+
+The first hands-on validation target is POCO X6 Pro 5G (Dimensity 8300-Ultra). Record the exact RAM/storage variant, Android build, GPU driver, and free storage from the test device rather than assuming them. This is one test point, not evidence of compatibility across all Dimensity devices.
+
 ## Device tiers
 
 - Low tier: limited RAM/GPU and older supported Android version.
