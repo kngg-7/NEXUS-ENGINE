@@ -75,7 +75,11 @@ func _create_3d_scene() -> void:
 		scene_path = "res://scenes/nexus_main_" + str(suffix) + ".tscn"
 		suffix += 1
 	EditorInterface.save_scene_as(scene_path)
-	status_label.text = "Created and saved " + scene_path
+	_add_camera()
+	_add_light()
+	_add_cube()
+	EditorInterface.save_scene()
+	status_label.text = "Created a starter 3D scene: " + scene_path
 
 
 func _get_3d_scene_root() -> Node3D:
