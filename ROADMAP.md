@@ -5,10 +5,12 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 ## Phase 0 — Foundation and feasibility (current)
 
 - [x] Create the project repository.
-- [ ] Record product requirements and non-goals.
-- [x] Audit Godot 4.x upstream Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
-- [ ] Build the unmodified Godot 4.8 Android editor from source and record reproducible build requirements.
-- [ ] Select and pin an exact upstream commit after the source-build baseline succeeds.
+- [x] Record product requirements and non-goals.
+- [x] Audit Godot 4.8 Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
+- [x] Select Godot 4.8-stable as the prototype target; full commit SHA must be recorded before vendoring source.
+- [ ] Reproduce an unmodified Godot 4.8 Android editor source build.
+- [ ] Validate the stock Android editor + GABE export workflow on a real device.
+- [ ] Record the reproducible toolchain and license/dependency inventory.
 - [ ] Establish reproducible build instructions and CI checks.
 - [ ] Define a small Android device test matrix.
 
@@ -16,7 +18,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 1 — Android editor proof of concept
 
-- [ ] Launch a project browser on Android.
+- [ ] Launch a NEXUS project browser on Android.
 - [ ] Open and save a small 3D sample project.
 - [ ] Touch navigation: orbit, pan, zoom, select, transform.
 - [ ] Responsive portrait and landscape layouts.
@@ -42,7 +44,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [ ] Asset provenance and license metadata.
 - [ ] Clear errors for unsupported or oversized assets.
 
-## Phase 4 — AI-assisted authoring (optional)
+## Phase 4 — AI-assisted authoring (optional, not required for the core editor)
 
 - [ ] Prompt-to-project specification.
 - [ ] Convert specification into a reviewable task plan.
