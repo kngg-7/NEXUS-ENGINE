@@ -7,9 +7,75 @@ const TEXT := Color("#F4F7FB")
 const MUTED := Color("#9AAAC0")
 const ACCENT := Color("#72E0B2")
 
+const AR_TRANSLATIONS := {
+	"EARLY BUILD": "نسخة تجريبية",
+	"Local prototype • No account required": "نموذج محلي • لا يحتاج إلى حساب",
+	"Home": "الرئيسية",
+	"Editor": "المحرر",
+	"Projects": "المشاريع",
+	"Assets": "الأصول",
+	"Settings": "الإعدادات",
+	"Select a project from the Projects page.": "اختر مشروعاً من صفحة المشاريع.",
+	"Asset Library": "مكتبة الأصول",
+	"GLB / glTF import, materials, textures, and license tracking will be added in the asset pipeline milestone.": "ستُضاف إمكانية استيراد GLB وglTF وإدارة المواد والخامات والتراخيص ضمن مرحلة مسار الأصول.",
+	"The prototype currently runs locally. Device profiling, renderer selection, language, and backup controls are planned.": "يعمل النموذج محلياً حالياً. ستُضاف لاحقاً أدوات قياس أداء الجهاز واختيار محرك العرض واللغة والنسخ الاحتياطي.",
+	"Create without limits.": "أنشئ ألعابك بلا حدود.",
+	"A mobile-first workspace for building 2D and 3D games.": "مساحة عمل تبدأ من الهاتف لصناعة ألعاب ثنائية وثلاثية الأبعاد.",
+	"2D starter": "قالب ثنائي الأبعاد",
+	"Create a lightweight 2D project with a sample shape.": "أنشئ مشروعاً ثنائي الأبعاد مع شكل تجريبي بسيط.",
+	"Create 2D": "إنشاء 2D",
+	"3D starter": "قالب ثلاثي الأبعاد",
+	"Create a 3D project with a camera, light, and sample cube.": "أنشئ مشروعاً ثلاثي الأبعاد مع كاميرا وإضاءة ومكعب تجريبي.",
+	"Create 3D": "إنشاء 3D",
+	"Scene editor sandbox": "محرر مشاهد تجريبي",
+	"Try a basic touch-controlled 3D viewport and object transforms. This is a sandbox, not yet linked to saved projects.": "جرّب نافذة ثلاثية الأبعاد تعمل باللمس مع تعديل المجسمات. هذا مختبر تجريبي غير مرتبط بعد بالمشاريع المحفوظة.",
+	"Open editor": "فتح المحرر",
+	"Your workspace": "مساحة عملك",
+	"Browse projects stored locally on this device.": "تصفّح المشاريع المخزنة محلياً على هذا الجهاز.",
+	"View projects": "عرض المشاريع",
+	"THE NEXUS APPROACH": "فلسفة NEXUS",
+	"• Touch-first editing\n• Lightweight game runtime\n• Desktop project compatibility\n• Optional tools, never mandatory subscriptions": "• تصميم وتحرير باللمس أولاً\n• تشغيل ألعاب خفيف\n• توافق المشاريع مع الكمبيوتر\n• أدوات اختيارية دون اشتراكات إجبارية",
+	"Projects stored locally on this device.": "المشاريع المخزنة محلياً على هذا الجهاز.",
+	"New 2D project": "مشروع 2D جديد",
+	"Create a fresh 2D starter project.": "أنشئ مشروعاً جديداً ثنائي الأبعاد.",
+	"New 3D project": "مشروع 3D جديد",
+	"Create a fresh 3D starter project.": "أنشئ مشروعاً جديداً ثلاثي الأبعاد.",
+	"No local projects yet. Create your first project above.": "لا توجد مشاريع محلية بعد. أنشئ مشروعك الأول من الأعلى.",
+	"Local Godot project": "مشروع Godot محلي",
+	"Project details": "تفاصيل المشروع",
+	"Editor connection pending": "ربط المحرر قيد التطوير",
+	"The project exists locally and has a project.godot file. Opening it in the integrated scene editor is not implemented yet.": "المشروع موجود محلياً ويحتوي ملف project.godot. فتحه داخل محرر المشاهد المدمج لم يُنفّذ بعد.",
+	"Back to projects": "العودة إلى المشاريع",
+	"Under development": "قيد التطوير",
+	"This section is a real navigation destination in the shell prototype. Its production tools will be connected in later milestones.": "هذا القسم يعمل ضمن التنقل في النموذج الأولي. ستُربط أدواته الفعلية في المراحل القادمة.",
+	"Back to home": "العودة للرئيسية",
+	"Scene editor": "محرر المشاهد",
+	"Sandbox prototype • Add cubes, select them, and change transforms.": "نموذج تجريبي • أضف المكعبات وحددها وعدّل مواقعها ودورانها وحجمها.",
+	"Add cube": "إضافة مكعب",
+	"Delete": "حذف",
+	"Reset": "إعادة ضبط",
+	"Selected: none": "لا يوجد عنصر محدد",
+	"Move": "تحريك",
+	"Rotate": "تدوير",
+	"Scale": "تحجيم",
+	"Touch: tap to select, one-finger drag to orbit, two-finger drag to pan, pinch to zoom. Use Move / Rotate / Scale and X / Y / Z to edit the selected object.": "اللمس: اضغط لتحديد المجسم، اسحب بإصبع واحد لتدوير المشهد، وبإصبعين لتحريكه، وقرّب أو باعد إصبعيك للتكبير والتصغير. استخدم التحريك أو التدوير أو التحجيم مع المحاور X وY وZ لتعديل المجسم المحدد.",
+	"Could not create the project folder. Check device storage permissions.": "تعذّر إنشاء مجلد المشروع. تحقق من مساحة التخزين وأذوناتها.",
+	"Could not write project.godot.": "تعذّرت كتابة ملف project.godot.",
+	"Project created, but the main scene could not be written.": "تم إنشاء المشروع، لكن تعذّرت كتابة المشهد الرئيسي.",
+	"Created locally: ": "تم الإنشاء محلياً: ",
+	"Interface language": "لغة الواجهة",
+	"Choose the language used by the NEXUS shell.": "اختر لغة واجهة NEXUS.",
+	"Switch language": "تبديل اللغة",
+	"Arabic": "العربية",
+	"English": "الإنجليزية"
+}
+
+
+
 var page_body: VBoxContainer
 var status_label: Label
 var current_page := "home"
+var ui_language := "en"
 
 var editor_viewport: SubViewport
 var editor_camera: Camera3D
@@ -28,6 +94,12 @@ var pending_pick_position := Vector2.ZERO
 var active_touches: Dictionary = {}
 
 
+func _tr(value: String) -> String:
+	if ui_language == "ar":
+		return AR_TRANSLATIONS.get(value, value)
+	return value
+
+
 func _physics_process(_delta: float) -> void:
 	if pending_pick:
 		pending_pick = false
@@ -35,6 +107,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _ready() -> void:
+	ui_language = "ar" if OS.get_locale_language().begins_with("ar") else "en"
 	_build_shell()
 	var user_args := OS.get_cmdline_user_args()
 	if user_args.has("--smoke-create-projects"):
@@ -49,6 +122,7 @@ func _ready() -> void:
 
 
 func _build_shell() -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_RTL if ui_language == "ar" else Control.LAYOUT_DIRECTION_LTR
 	var background := ColorRect.new()
 	background.color = BG
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -80,7 +154,7 @@ func _build_shell() -> void:
 	header.add_child(flexible_space)
 
 	var version := Label.new()
-	version.text = "EARLY BUILD"
+	version.text = _tr("EARLY BUILD")
 	version.add_theme_color_override("font_color", ACCENT)
 	version.add_theme_font_size_override("font_size", 11)
 	header.add_child(version)
@@ -100,7 +174,7 @@ func _build_shell() -> void:
 	scroll.add_child(page_body)
 
 	status_label = Label.new()
-	status_label.text = "Local prototype • No account required"
+	status_label.text = _tr("Local prototype • No account required")
 	status_label.add_theme_color_override("font_color", MUTED)
 	status_label.add_theme_font_size_override("font_size", 11)
 	layout.add_child(status_label)
@@ -117,7 +191,7 @@ func _build_shell() -> void:
 
 func _add_nav_button(parent: HBoxContainer, caption: String, destination: String) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = _tr(caption)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 48
 	button.pressed.connect(_show_page.bind(destination))
@@ -141,7 +215,7 @@ func _show_page(destination: String) -> void:
 		"assets":
 			_add_info_page("Asset Library", "GLB / glTF import, materials, textures, and license tracking will be added in the asset pipeline milestone.")
 		"settings":
-			_add_info_page("Settings", "The prototype currently runs locally. Device profiling, renderer selection, language, and backup controls are planned.")
+			_add_settings_page()
 		_:
 			_add_home_page()
 
@@ -190,6 +264,23 @@ func _show_project_details(project_path: String) -> void:
 	_add_card("Editor connection pending", "The project exists locally and has a project.godot file. Opening it in the integrated scene editor is not implemented yet.", "Back to projects", _show_page.bind("projects"))
 
 
+
+
+func _add_settings_page() -> void:
+	_add_heading("Settings", "Choose the language used by the NEXUS shell.")
+	var language_name := "Arabic" if ui_language == "ar" else "English"
+	_add_card("Interface language", "Current language: " + _tr(language_name), "Switch language", _toggle_language)
+
+
+func _toggle_language() -> void:
+	ui_language = "en" if ui_language == "ar" else "ar"
+	var destination := current_page
+	for child in get_children():
+		child.queue_free()
+	_build_shell()
+	_show_page(destination)
+
+
 func _add_info_page(title_text: String, description: String) -> void:
 	_add_heading(title_text, description)
 	_add_card("Under development", "This section is a real navigation destination in the shell prototype. Its production tools will be connected in later milestones.", "Back to home", _show_page.bind("home"))
@@ -197,14 +288,14 @@ func _add_info_page(title_text: String, description: String) -> void:
 
 func _add_heading(title_text: String, subtitle: String) -> void:
 	var title := Label.new()
-	title.text = title_text
+	title.text = _tr(title_text)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.add_theme_color_override("font_color", TEXT)
 	title.add_theme_font_size_override("font_size", 29)
 	page_body.add_child(title)
 
 	var detail := Label.new()
-	detail.text = subtitle
+	detail.text = _tr(subtitle)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.add_theme_color_override("font_color", MUTED)
 	detail.add_theme_font_size_override("font_size", 14)
@@ -213,7 +304,7 @@ func _add_heading(title_text: String, subtitle: String) -> void:
 
 func _add_section_label(value: String) -> void:
 	var label := Label.new()
-	label.text = value
+	label.text = _tr(value)
 	label.add_theme_color_override("font_color", ACCENT)
 	label.add_theme_font_size_override("font_size", 11)
 	page_body.add_child(label)
@@ -245,20 +336,20 @@ func _add_card(title_text: String, description: String, action_text: String, act
 	panel.add_child(stack)
 
 	var title := Label.new()
-	title.text = title_text
+	title.text = _tr(title_text)
 	title.add_theme_color_override("font_color", TEXT)
 	title.add_theme_font_size_override("font_size", 18)
 	stack.add_child(title)
 
 	var detail := Label.new()
-	detail.text = description
+	detail.text = _tr(description)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	detail.add_theme_color_override("font_color", MUTED)
 	detail.add_theme_font_size_override("font_size", 13)
 	stack.add_child(detail)
 
 	var button := Button.new()
-	button.text = action_text
+	button.text = _tr(action_text)
 	button.custom_minimum_size.y = 46
 	button.pressed.connect(action)
 	stack.add_child(button)
@@ -322,7 +413,7 @@ func _add_editor_page() -> void:
 	editor_camera.look_at(Vector3(0, 0.4, 0), Vector3.UP)
 
 	editor_selection_label = Label.new()
-	editor_selection_label.text = "Selected: none"
+	editor_selection_label.text = _tr("Selected: none")
 	editor_selection_label.add_theme_color_override("font_color", ACCENT)
 	page_body.add_child(editor_selection_label)
 
@@ -401,7 +492,7 @@ func _editor_select_object(object: Node3D) -> void:
 		var selected_material := selected_mesh.material_override as StandardMaterial3D
 		if selected_material != null:
 			selected_material.albedo_color = ACCENT
-	editor_selection_label.text = "Selected: " + selected_object.name
+	editor_selection_label.text = _tr("Selected: ") + selected_object.name
 	_editor_update_slider()
 
 
@@ -564,19 +655,19 @@ func _create_demo_project(template: String = "3d") -> void:
 	var absolute_path := ProjectSettings.globalize_path(project_path)
 	var scenes_path := absolute_path.path_join("scenes")
 	if DirAccess.make_dir_recursive_absolute(scenes_path) != OK:
-		status_label.text = "Could not create the project folder. Check device storage permissions."
+		status_label.text = _tr("Could not create the project folder. Check device storage permissions.")
 		return
 
 	var project_file := FileAccess.open(absolute_path.path_join("project.godot"), FileAccess.WRITE)
 	if project_file == null:
-		status_label.text = "Could not write project.godot."
+		status_label.text = _tr("Could not write project.godot.")
 		return
 	project_file.store_string('; NEXUS starter project\nconfig_version=5\n\n[application]\nconfig/name="' + project_name + '"\nrun/main_scene="res://scenes/main.tscn"\n\n[rendering]\nrenderer/rendering_method="gl_compatibility"\nrenderer/rendering_method.mobile="gl_compatibility"\n')
 	project_file.close()
 
 	var scene_file := FileAccess.open(scenes_path.path_join("main.tscn"), FileAccess.WRITE)
 	if scene_file == null:
-		status_label.text = "Project created, but the main scene could not be written."
+		status_label.text = _tr("Project created, but the main scene could not be written.")
 		return
 	var scene_text: String
 	if template == "2d":
@@ -586,5 +677,5 @@ func _create_demo_project(template: String = "3d") -> void:
 	scene_file.store_string(scene_text)
 	scene_file.close()
 
-	status_label.text = "Created locally: " + project_name
+	status_label.text = _tr("Created locally: ") + project_name
 	_show_page("projects")
