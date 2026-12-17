@@ -59,8 +59,10 @@ jobs:
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor
       - name: Run Arabic RTL UI smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor --smoke-arabic
-      - name: Test NEXUS editor plugin and undo/redo
+      - name: Test NEXUS 3D editor plugin and undo/redo
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin --smoke-arabic
+      - name: Test NEXUS 2D editor plugin
+        run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin-2d --smoke-arabic
       - name: Test local 2D and 3D project creation
         shell: bash
         run: |
