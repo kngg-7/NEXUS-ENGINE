@@ -114,15 +114,17 @@ func _show_page(destination: String) -> void:
 
 func _add_home_page() -> void:
 	_add_heading("Create without limits.", "A mobile-first workspace for building 2D and 3D games.")
-	_add_card("Start a project", "Create a local starter project on this device. No account or internet connection is required.", "Create project", _create_demo_project)
-	_add_card("Your workspace", "Open Projects to see what is stored locally. The full scene editor is still under development.", "View projects", _show_page.bind("projects"))
+	_add_card("2D starter", "Create a lightweight 2D project with a sample shape.", "Create 2D", _create_demo_project.bind("2d"))
+	_add_card("3D starter", "Create a 3D project with a camera, light, and sample cube.", "Create 3D", _create_demo_project.bind("3d"))
+	_add_card("Your workspace", "Browse projects stored locally on this device.", "View projects", _show_page.bind("projects"))
 	_add_section_label("THE NEXUS APPROACH")
 	_add_text("• Touch-first editing\n• Lightweight game runtime\n• Desktop project compatibility\n• Optional tools, never mandatory subscriptions")
 
 
 func _add_projects_page() -> void:
 	_add_heading("Projects", "Projects stored locally on this device.")
-	_add_card("New project", "Create a fresh Godot-compatible 3D starter project.", "Create project", _create_demo_project)
+	_add_card("New 2D project", "Create a fresh 2D starter project.", "Create 2D", _create_demo_project.bind("2d"))
+	_add_card("New 3D project", "Create a fresh 3D starter project.", "Create 3D", _create_demo_project.bind("3d"))
 
 	var root_path := "user://NEXUSProjects"
 	var directory := DirAccess.open(root_path)
@@ -227,13 +229,14 @@ func _add_card(title_text: String, description: String, action_text: String, act
 	stack.add_child(button)
 
 
-func _create_demo_project() -> void:
+func _create_demo_project(template: String = "3d") -> void:
 	var root_path := "user://NEXUSProjects"
-	var project_name := "First3DProject"
+	var template_name := "2D" if template == "2d" else "3D"
+	var project_name := "First" + template_name + "Project"
 	var project_path := root_path.path_join(project_name)
 	var suffix := 2
 	while DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(project_path)):
-		project_name = "First3DProject-" + str(suffix)
+		project_name = "First" + template_name + "Project-" + str(suffix)
 		project_path = root_path.path_join(project_name)
 		suffix += 1
 
@@ -254,7 +257,12 @@ func _create_demo_project() -> void:
 	if scene_file == null:
 		status_label.text = "Project created, but the main scene could not be written."
 		return
-	scene_file.store_string('[gd_scene load_steps=2 format=3]\n\n[sub_resource type="BoxMesh" id="BoxMesh_main"]\n\n[node name="Main" type="Node3D"]\n\n[node name="DemoCube" type="MeshInstance3D" parent="."]\nmesh = SubResource("BoxMesh_main")\n')
+	var scene_text: String
+	if template == "2d":
+		scene_text = '[gd_scene format=3]\n\n[node name="Main" type="Node2D"]\n\n[node name="DemoShape" type="Polygon2D" parent="."]\nposition = Vector2(576, 324)\ncolor = Color(0.18, 0.55, 0.92, 1)\npolygon = PackedVector2Array(-120, -80, 120, -80, 120, 80, -120, 80)\n'
+	else:
+		scene_text = '[gd_scene load_steps=2 format=3]\n\n[sub_resource type="BoxMesh" id="BoxMesh_main"]\n\n[node name="Main" type="Node3D"]\n\n[node name="DemoCube" type="MeshInstance3D" parent="."]\nmesh = SubResource("BoxMesh_main")\n'
+	scene_file.store_string(scene_text)
 	scene_file.close()
 
 	status_label.text = "Created locally: " + project_name
