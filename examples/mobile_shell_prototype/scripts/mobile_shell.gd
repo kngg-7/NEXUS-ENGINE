@@ -11,6 +11,18 @@ var page_body: VBoxContainer
 var status_label: Label
 var current_page := "home"
 
+var editor_viewport: SubViewport
+var editor_camera: Camera3D
+var editor_camera_pivot: Node3D
+var editor_scene_root: Node3D
+var selected_object: Node3D
+var editor_slider: HSlider
+var editor_selection_label: Label
+var editor_transform_mode := "move"
+var editor_axis := 0
+var editor_cube_count := 0
+var touch_start := Vector2.ZERO
+
 
 func _ready() -> void:
 	_build_shell()
@@ -78,6 +90,7 @@ func _build_shell() -> void:
 	nav.add_theme_constant_override("separation", 8)
 	layout.add_child(nav)
 	_add_nav_button(nav, "Home", "home")
+	_add_nav_button(nav, "Editor", "editor")
 	_add_nav_button(nav, "Projects", "projects")
 	_add_nav_button(nav, "Assets", "assets")
 	_add_nav_button(nav, "Settings", "settings")
@@ -100,6 +113,8 @@ func _show_page(destination: String) -> void:
 	match destination:
 		"home":
 			_add_home_page()
+		"editor":
+			_add_editor_page()
 		"projects":
 			_add_projects_page()
 		"project_details":
@@ -116,6 +131,7 @@ func _add_home_page() -> void:
 	_add_heading("Create without limits.", "A mobile-first workspace for building 2D and 3D games.")
 	_add_card("2D starter", "Create a lightweight 2D project with a sample shape.", "Create 2D", _create_demo_project.bind("2d"))
 	_add_card("3D starter", "Create a 3D project with a camera, light, and sample cube.", "Create 3D", _create_demo_project.bind("3d"))
+	_add_card("Scene editor sandbox", "Try a basic touch-controlled 3D viewport and object transforms. This is a sandbox, not yet linked to saved projects.", "Open editor", _show_page.bind("editor"))
 	_add_card("Your workspace", "Browse projects stored locally on this device.", "View projects", _show_page.bind("projects"))
 	_add_section_label("THE NEXUS APPROACH")
 	_add_text("• Touch-first editing\n• Lightweight game runtime\n• Desktop project compatibility\n• Optional tools, never mandatory subscriptions")
@@ -227,6 +243,269 @@ func _add_card(title_text: String, description: String, action_text: String, act
 	button.custom_minimum_size.y = 46
 	button.pressed.connect(action)
 	stack.add_child(button)
+
+
+
+func _add_editor_page() -> void:
+	_add_heading("Scene editor", "Sandbox prototype • Add cubes, select them, and change transforms.")
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	page_body.add_child(actions)
+	_add_editor_button(actions, "Add cube", _editor_add_cube)
+	_add_editor_button(actions, "Delete", _editor_delete_selected)
+	_add_editor_button(actions, "Reset", _editor_reset_scene)
+
+	editor_viewport = SubViewport.new()
+	editor_viewport.size = Vector2i(900, 560)
+	editor_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	editor_viewport.own_world_3d = true
+
+	var viewport_container := SubViewportContainer.new()
+	viewport_container.custom_minimum_size = Vector2(0, 320)
+	viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	viewport_container.stretch = true
+	viewport_container.add_child(editor_viewport)
+	viewport_container.gui_input.connect(_on_editor_viewport_input)
+	page_body.add_child(viewport_container)
+
+	editor_scene_root = Node3D.new()
+	editor_scene_root.name = "EditorScene"
+	editor_viewport.add_child(editor_scene_root)
+
+	var environment := WorldEnvironment.new()
+	var environment_resource := Environment.new()
+	environment_resource.background_mode = Environment.BG_COLOR
+	environment_resource.background_color = Color("#17263A")
+	environment.environment = environment_resource
+	editor_scene_root.add_child(environment)
+
+	var floor := MeshInstance3D.new()
+	var floor_mesh := PlaneMesh.new()
+	floor_mesh.size = Vector2(14, 14)
+	floor.mesh = floor_mesh
+	floor.position.y = -0.08
+	var floor_material := StandardMaterial3D.new()
+	floor_material.albedo_color = Color("#26384D")
+	floor.material_override = floor_material
+	editor_scene_root.add_child(floor)
+
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-48, -28, 0)
+	light.shadow_enabled = true
+	editor_scene_root.add_child(light)
+
+	editor_camera_pivot = Node3D.new()
+	editor_scene_root.add_child(editor_camera_pivot)
+	editor_camera = Camera3D.new()
+	editor_camera.position = Vector3(0, 3.2, 8)
+	editor_camera.current = true
+	editor_camera_pivot.add_child(editor_camera)
+	editor_camera.look_at(Vector3(0, 0.4, 0), Vector3.UP)
+
+	editor_selection_label = Label.new()
+	editor_selection_label.text = "Selected: none"
+	editor_selection_label.add_theme_color_override("font_color", ACCENT)
+	page_body.add_child(editor_selection_label)
+
+	var modes := HBoxContainer.new()
+	page_body.add_child(modes)
+	_add_editor_button(modes, "Move", _editor_set_mode.bind("move"))
+	_add_editor_button(modes, "Rotate", _editor_set_mode.bind("rotate"))
+	_add_editor_button(modes, "Scale", _editor_set_mode.bind("scale"))
+
+	var axes := HBoxContainer.new()
+	page_body.add_child(axes)
+	_add_editor_button(axes, "X", _editor_set_axis.bind(0))
+	_add_editor_button(axes, "Y", _editor_set_axis.bind(1))
+	_add_editor_button(axes, "Z", _editor_set_axis.bind(2))
+
+	editor_slider = HSlider.new()
+	editor_slider.min_value = -5
+	editor_slider.max_value = 5
+	editor_slider.step = 0.1
+	editor_slider.value = 0
+	editor_slider.custom_minimum_size.y = 42
+	editor_slider.value_changed.connect(_editor_apply_transform)
+	page_body.add_child(editor_slider)
+
+	_add_text("Touch: tap an object to select, drag to orbit, pinch to zoom. Use Move / Rotate / Scale and X / Y / Z to edit the selected object.")
+	_editor_reset_scene()
+
+
+func _add_editor_button(parent: HBoxContainer, caption: String, action: Callable) -> void:
+	var button := Button.new()
+	button.text = caption
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size.y = 44
+	button.pressed.connect(action)
+	parent.add_child(button)
+
+
+func _editor_add_cube() -> void:
+	if editor_scene_root == null:
+		return
+	editor_cube_count += 1
+	var cube_root := Node3D.new()
+	cube_root.name = "Cube" + str(editor_cube_count)
+	cube_root.position = Vector3(float((editor_cube_count - 1) % 3) - 1, 0.5, float((editor_cube_count - 1) / 3) * -1.5)
+	var body := StaticBody3D.new()
+	body.name = "Body"
+	var collision := CollisionShape3D.new()
+	var box_shape := BoxShape3D.new()
+	collision.shape = box_shape
+	body.add_child(collision)
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = "MeshInstance3D"
+	mesh_instance.mesh = BoxMesh.new()
+	var material := StandardMaterial3D.new()
+	var base_color := Color("#4D8DCE") if editor_cube_count % 2 == 0 else Color("#D18B4B")
+	material.albedo_color = base_color
+	mesh_instance.material_override = material
+	body.add_child(mesh_instance)
+	cube_root.add_child(body)
+	editor_scene_root.add_child(cube_root)
+	cube_root.set_meta("base_color", base_color)
+	_editor_select_object(cube_root)
+
+
+func _editor_select_object(object: Node3D) -> void:
+	if selected_object != null and is_instance_valid(selected_object):
+		var previous_mesh := selected_object.get_node_or_null("Body/MeshInstance3D") as MeshInstance3D
+		if previous_mesh != null:
+			var previous_material := previous_mesh.material_override as StandardMaterial3D
+			if previous_material != null:
+				previous_material.albedo_color = selected_object.get_meta("base_color", Color.WHITE)
+	selected_object = object
+	var selected_mesh := selected_object.get_node_or_null("Body/MeshInstance3D") as MeshInstance3D
+	if selected_mesh != null:
+		var selected_material := selected_mesh.material_override as StandardMaterial3D
+		if selected_material != null:
+			selected_material.albedo_color = ACCENT
+	editor_selection_label.text = "Selected: " + selected_object.name
+	_editor_update_slider()
+
+
+func _editor_select_at(screen_position: Vector2) -> void:
+	if editor_camera == null or editor_viewport == null:
+		return
+	var ray_origin := editor_camera.project_ray_origin(screen_position)
+	var ray_end := ray_origin + editor_camera.project_ray_normal(screen_position) * 100.0
+	var query := PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
+	var hit := editor_viewport.world_3d.direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return
+	var collider := hit.get("collider") as Node3D
+	if collider != null and collider.get_parent() is Node3D:
+		_editor_select_object(collider.get_parent() as Node3D)
+
+
+func _on_editor_viewport_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			touch_start = event.position
+		elif event.position.distance_to(touch_start) < 12.0:
+			_editor_select_at(event.position)
+	elif event is InputEventScreenDrag:
+		_editor_orbit(event.relative)
+	elif event is InputEventMagnifyGesture:
+		editor_camera.position.z = clampf(editor_camera.position.z / event.factor, 3.0, 18.0)
+	elif event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_editor_select_at(event.position)
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			editor_camera.position.z = maxf(3.0, editor_camera.position.z - 0.6)
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			editor_camera.position.z = minf(18.0, editor_camera.position.z + 0.6)
+	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		_editor_orbit(event.relative)
+
+
+func _editor_orbit(delta: Vector2) -> void:
+	if editor_camera_pivot == null:
+		return
+	editor_camera_pivot.rotation.y -= delta.x * 0.008
+	editor_camera_pivot.rotation.x = clampf(editor_camera_pivot.rotation.x - delta.y * 0.008, -1.0, 1.0)
+
+
+func _editor_set_mode(mode: String) -> void:
+	editor_transform_mode = mode
+	match mode:
+		"move":
+			editor_slider.min_value = -5
+			editor_slider.max_value = 5
+			editor_slider.step = 0.1
+		"rotate":
+			editor_slider.min_value = -180
+			editor_slider.max_value = 180
+			editor_slider.step = 1
+		"scale":
+			editor_slider.min_value = 0.1
+			editor_slider.max_value = 3
+			editor_slider.step = 0.05
+	_editor_update_slider()
+
+
+func _editor_set_axis(axis: int) -> void:
+	editor_axis = clampi(axis, 0, 2)
+	_editor_update_slider()
+
+
+func _editor_update_slider() -> void:
+	if editor_slider == null:
+		return
+	if selected_object == null or not is_instance_valid(selected_object):
+		editor_slider.value = 0 if editor_transform_mode != "scale" else 1
+		return
+	var vector: Vector3
+	match editor_transform_mode:
+		"move":
+			vector = selected_object.position
+		"rotate":
+			vector = selected_object.rotation_degrees
+		"scale":
+			vector = selected_object.scale
+	editor_slider.value = vector[editor_axis]
+
+
+func _editor_apply_transform(value: float) -> void:
+	if selected_object == null or not is_instance_valid(selected_object):
+		return
+	var vector: Vector3
+	match editor_transform_mode:
+		"move":
+			vector = selected_object.position
+		"rotate":
+			vector = selected_object.rotation_degrees
+		"scale":
+			vector = selected_object.scale
+	vector[editor_axis] = value
+	match editor_transform_mode:
+		"move":
+			selected_object.position = vector
+		"rotate":
+			selected_object.rotation_degrees = vector
+		"scale":
+			selected_object.scale = vector
+
+
+func _editor_delete_selected() -> void:
+	if selected_object == null or not is_instance_valid(selected_object):
+		return
+	selected_object.queue_free()
+	selected_object = null
+	editor_selection_label.text = "Selected: none"
+	_editor_update_slider()
+
+
+func _editor_reset_scene() -> void:
+	if editor_scene_root == null:
+		return
+	for child in editor_scene_root.get_children():
+		if child is Node3D and child != editor_camera_pivot and child is not WorldEnvironment and child is not DirectionalLight3D and child is not MeshInstance3D:
+			child.queue_free()
+	editor_cube_count = 0
+	selected_object = null
+	_editor_add_cube()
 
 
 func _create_demo_project(template: String = "3d") -> void:
