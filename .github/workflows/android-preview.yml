@@ -1,0 +1,70 @@
+name: Build NEXUS Android preview
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "examples/mobile_shell_prototype/**"
+      - ".github/workflows/android-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: ""
+
+      - name: Install Godot Android SDK requirements
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: Set up Godot 4.8 and export templates
+        uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63
+        with:
+          version: "4.8.0"
+          use-dotnet: false
+          include-templates: true
+
+      - name: Create temporary debug signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/nexus-debug.keystore" \
+            -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Import and validate project
+        run: godot --headless --editor --path examples/mobile_shell_prototype --quit
+
+      - name: Export Android debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/nexus-debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          mkdir -p build
+          godot --headless --path examples/mobile_shell_prototype --export-debug "Android" build/NEXUS-Mobile-Shell-debug.apk
+          test -s build/NEXUS-Mobile-Shell-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NEXUS-Mobile-Shell-debug
+          path: build/NEXUS-Mobile-Shell-debug.apk
+          if-no-files-found: error
+          retention-days: 14
