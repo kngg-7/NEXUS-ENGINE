@@ -75,7 +75,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 5 — Performance and device compatibility
 
-- [ ] Profile CPU, GPU, memory, storage, and thermal behavior.
+- [x] Add a repeatable 3D benchmark harness that records FPS, frame-time percentiles, memory, and render counters (real-device measurements pending).
+- [ ] Profile CPU, GPU, memory, storage, and thermal behavior on physical devices.
 - [ ] Scalable renderer and quality presets.
 - [ ] Texture/audio import budgets.
 - [ ] LOD, occlusion, instancing, and resource streaming guidance/tools.
