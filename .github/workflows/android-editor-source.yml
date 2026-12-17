@@ -2,6 +2,10 @@ name: Build NEXUS Android Editor from Godot source
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/android-editor-source.yml"
+      - "tools/brand_godot_android_editor.py"
 
 permissions:
   contents: read
