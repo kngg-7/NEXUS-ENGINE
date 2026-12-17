@@ -209,7 +209,7 @@ func _inspect_selection() -> void:
 
 func _save_scene() -> void:
 	var result := EditorInterface.save_scene()
-	status_label.text = _tr("Scene saved.") if result == OK else "Save failed. Save the scene once from the editor first."
+	status_label.text = _tr("Scene saved.") if result == OK else _tr("Save failed. Save the scene once from the editor first.")
 
 
 func _run_main_scene() -> void:
