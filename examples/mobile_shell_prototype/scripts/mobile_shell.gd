@@ -9,7 +9,7 @@ const ACCENT := Color("#72E0B2")
 
 const AR_TRANSLATIONS := {
 	"EARLY BUILD": "نسخة تجريبية",
-	"Local prototype • No account required": "نموذج محلي • لا يحتاج إلى حساب",
+	"Q mobile workspace • Offline projects": "مساحة عمل Q للهاتف • مشاريع دون اتصال",
 	"Home": "الرئيسية",
 	"Editor": "المحرر",
 	"Projects": "المشاريع",
@@ -33,7 +33,7 @@ const AR_TRANSLATIONS := {
 	"Your workspace": "مساحة عملك",
 	"Browse projects stored locally on this device.": "تصفّح المشاريع المخزنة محلياً على هذا الجهاز.",
 	"View projects": "عرض المشاريع",
-	"THE NEXUS APPROACH": "فلسفة NEXUS",
+	"THE Q APPROACH": "فلسفة Q",
 	"• Touch-first editing\n• Lightweight game runtime\n• Desktop project compatibility\n• Optional tools, never mandatory subscriptions": "• تصميم وتحرير باللمس أولاً\n• تشغيل ألعاب خفيف\n• توافق المشاريع مع الكمبيوتر\n• أدوات اختيارية دون اشتراكات إجبارية",
 	"Projects stored locally on this device.": "المشاريع المخزنة محلياً على هذا الجهاز.",
 	"New 2D project": "مشروع 2D جديد",
@@ -41,7 +41,7 @@ const AR_TRANSLATIONS := {
 	"New 3D project": "مشروع 3D جديد",
 	"Create a fresh 3D starter project.": "أنشئ مشروعاً جديداً ثلاثي الأبعاد.",
 	"No local projects yet. Create your first project above.": "لا توجد مشاريع محلية بعد. أنشئ مشروعك الأول من الأعلى.",
-	"Local Godot project": "مشروع Godot محلي",
+	"Local game project": "مشروع ألعاب محلي",
 	"Project details": "تفاصيل المشروع",
 	"Editor connection pending": "ربط المحرر قيد التطوير",
 	"The project exists locally and has a project.godot file. Opening it in the integrated scene editor is not implemented yet.": "المشروع موجود محلياً ويحتوي ملف project.godot. فتحه داخل محرر المشاهد المدمج لم يُنفّذ بعد.",
@@ -64,11 +64,11 @@ const AR_TRANSLATIONS := {
 	"Project created, but the main scene could not be written.": "تم إنشاء المشروع، لكن تعذّرت كتابة المشهد الرئيسي.",
 	"Created locally: ": "تم الإنشاء محلياً: ",
 	"Interface language": "لغة الواجهة",
-	"Choose the language used by the NEXUS shell.": "اختر لغة واجهة NEXUS.",
+	"Choose the language used by Q.": "اختر لغة واجهة NEXUS.",
 	"Switch language": "تبديل اللغة",
 	"Arabic": "العربية",
 	"English": "الإنجليزية",
-	"Choose the language used by the NEXUS shell.": "اختر لغة واجهة NEXUS.",
+	"Choose the language used by Q.": "اختر لغة Q.",
 	"Current language: ": "اللغة الحالية: "
 }
 
@@ -146,7 +146,7 @@ func _build_shell() -> void:
 	layout.add_child(header)
 
 	var brand := Label.new()
-	brand.text = "NEXUS  /  ENGINE"
+	brand.text = "Q"
 	brand.add_theme_color_override("font_color", TEXT)
 	brand.add_theme_font_size_override("font_size", 21)
 	header.add_child(brand)
@@ -228,7 +228,7 @@ func _add_home_page() -> void:
 	_add_card("3D starter", "Create a 3D project with a camera, light, and sample cube.", "Create 3D", _create_demo_project.bind("3d"))
 	_add_card("Scene editor sandbox", "Try a basic touch-controlled 3D viewport and object transforms. This is a sandbox, not yet linked to saved projects.", "Open editor", _show_page.bind("editor"))
 	_add_card("Your workspace", "Browse projects stored locally on this device.", "View projects", _show_page.bind("projects"))
-	_add_section_label("THE NEXUS APPROACH")
+	_add_section_label("THE Q APPROACH")
 	_add_text("• Touch-first editing\n• Lightweight game runtime\n• Desktop project compatibility\n• Optional tools, never mandatory subscriptions")
 
 
