@@ -3,21 +3,63 @@ extends EditorPlugin
 
 var dock: VBoxContainer
 var status_label: Label
+var ui_language := "en"
+
+
+const AR_TRANSLATIONS := {
+	"NEXUS WORKSPACE": "مساحة عمل NEXUS",
+	"Quick scene actions": "أدوات سريعة للمشهد",
+	"Create 3D Scene": "إنشاء مشهد 3D",
+	"Add 3D Cube": "إضافة مكعب 3D",
+	"Add Camera": "إضافة كاميرا",
+	"Add Directional Light": "إضافة إضاءة اتجاهية",
+	"Move Selection +X": "تحريك المحدد +X",
+	"Undo": "تراجع",
+	"Redo": "إعادة",
+	"Inspect Selection": "فحص العنصر المحدد",
+	"Save Scene": "حفظ المشهد",
+	"Run Main Scene": "تشغيل المشهد الرئيسي",
+	"Open a 3D scene to begin.": "افتح مشهداً ثلاثي الأبعاد للبدء.",
+	"A scene is already open. Save or close it before creating a new one.": "يوجد مشهد مفتوح بالفعل. احفظه أو أغلقه قبل إنشاء مشهد جديد.",
+	"Could not create the scenes folder.": "تعذّر إنشاء مجلد المشاهد.",
+	"Created a starter 3D scene: ": "تم إنشاء مشهد ثلاثي الأبعاد: ",
+	"Open a scene before using NEXUS tools.": "افتح مشهداً قبل استخدام أدوات NEXUS.",
+	"This action requires a 3D scene.": "يتطلب هذا الإجراء مشهداً ثلاثي الأبعاد.",
+	"Added a cube. Use Undo to reverse this action.": "تمت إضافة مكعب. استخدم التراجع لإلغاء العملية.",
+	"Added a camera to the active scene.": "تمت إضافة كاميرا إلى المشهد الحالي.",
+	"Added a directional light.": "تمت إضافة إضاءة اتجاهية.",
+	"Moved selection. Undo is available.": "تم تحريك العنصر المحدد. يمكنك التراجع عن العملية.",
+	"Select a 3D object first.": "حدد مجسماً ثلاثي الأبعاد أولاً.",
+	"Select an object first.": "حدد عنصراً أولاً.",
+	"Scene saved.": "تم حفظ المشهد.",
+	"Save failed. Save the scene once from the editor first.": "فشل الحفظ. احفظ المشهد أولاً من المحرر.",
+	"Starting the main scene.": "جارٍ تشغيل المشهد الرئيسي.",
+	"Undid the last NEXUS action.": "تم التراجع عن آخر عملية في NEXUS.",
+	"Nothing to undo.": "لا توجد عملية للتراجع عنها.",
+	"Redid the last NEXUS action.": "تمت إعادة آخر عملية في NEXUS.",
+	"Nothing to redo.": "لا توجد عملية لإعادتها."
+}
+
+
+func _tr(value: String) -> String:
+	return AR_TRANSLATIONS.get(value, value) if ui_language == "ar" else value
 
 
 func _enter_tree() -> void:
+	ui_language = "ar" if OS.get_locale_language().begins_with("ar") else "en"
 	dock = VBoxContainer.new()
+	dock.layout_direction = Control.LAYOUT_DIRECTION_RTL if ui_language == "ar" else Control.LAYOUT_DIRECTION_LTR
 	dock.name = "NexusMobileWorkspace"
 	dock.custom_minimum_size = Vector2(230, 0)
 	dock.add_theme_constant_override("separation", 10)
 
 	var title := Label.new()
-	title.text = "NEXUS WORKSPACE"
+	title.text = _tr("NEXUS WORKSPACE")
 	title.add_theme_font_size_override("font_size", 18)
 	dock.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "Quick scene actions"
+	subtitle.text = _tr("Quick scene actions")
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dock.add_child(subtitle)
 
@@ -33,7 +75,7 @@ func _enter_tree() -> void:
 	_add_action_button("Run Main Scene", _run_main_scene)
 
 	status_label = Label.new()
-	status_label.text = "Open a 3D scene to begin."
+	status_label.text = _tr("Open a 3D scene to begin.")
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dock.add_child(status_label)
 
@@ -51,7 +93,7 @@ func _exit_tree() -> void:
 
 func _add_action_button(caption: String, action: Callable) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = _tr(caption)
 	button.custom_minimum_size.y = 48
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(action)
@@ -62,7 +104,7 @@ func _add_action_button(caption: String, action: Callable) -> void:
 
 func _create_3d_scene() -> void:
 	if EditorInterface.get_edited_scene_root() != null:
-		status_label.text = "A scene is already open. Save or close it before creating a new one."
+		status_label.text = _tr("A scene is already open. Save or close it before creating a new one.")
 		return
 	var root := Node3D.new()
 	root.name = "Main"
@@ -71,7 +113,7 @@ func _create_3d_scene() -> void:
 	if not DirAccess.dir_exists_absolute(scenes_dir):
 		var dir_error := DirAccess.make_dir_recursive_absolute(scenes_dir)
 		if dir_error != OK:
-			status_label.text = "Could not create the scenes folder."
+			status_label.text = _tr("Could not create the scenes folder.")
 			return
 	var scene_path := "res://scenes/nexus_main.tscn"
 	var suffix := 2
@@ -83,16 +125,16 @@ func _create_3d_scene() -> void:
 	_add_light()
 	_add_cube()
 	EditorInterface.save_scene()
-	status_label.text = "Created a starter 3D scene: " + scene_path
+	status_label.text = _tr("Created a starter 3D scene: ") + scene_path
 
 
 func _get_3d_scene_root() -> Node3D:
 	var root := EditorInterface.get_edited_scene_root()
 	if root == null:
-		status_label.text = "Open a scene before using NEXUS tools."
+		status_label.text = _tr("Open a scene before using NEXUS tools.")
 		return null
 	if not root is Node3D:
-		status_label.text = "This action requires a 3D scene."
+		status_label.text = _tr("This action requires a 3D scene.")
 		return null
 	return root as Node3D
 
@@ -108,7 +150,7 @@ func _add_cube() -> void:
 	_add_node_with_undo(root, cube, "NEXUS: Add 3D Cube")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(cube)
-	status_label.text = "Added a cube. Use Undo to reverse this action."
+	status_label.text = _tr("Added a cube. Use Undo to reverse this action.")
 
 
 func _add_camera() -> void:
@@ -122,7 +164,7 @@ func _add_camera() -> void:
 	_add_node_with_undo(root, camera, "NEXUS: Add Camera")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(camera)
-	status_label.text = "Added a camera to the active scene."
+	status_label.text = _tr("Added a camera to the active scene.")
 
 
 func _add_light() -> void:
@@ -135,7 +177,7 @@ func _add_light() -> void:
 	_add_node_with_undo(root, light, "NEXUS: Add Directional Light")
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(light)
-	status_label.text = "Added a directional light."
+	status_label.text = _tr("Added a directional light.")
 
 
 func _move_selection_x() -> void:
@@ -152,27 +194,27 @@ func _move_selection_x() -> void:
 			undo_redo.add_undo_property(node, "position", (node as Node3D).position)
 	if changed:
 		undo_redo.commit_action()
-		status_label.text = "Moved selection. Undo is available."
+		status_label.text = _tr("Moved selection. Undo is available.")
 	else:
-		status_label.text = "Select a 3D object first."
+		status_label.text = _tr("Select a 3D object first.")
 
 
 func _inspect_selection() -> void:
 	var selected := EditorInterface.get_selection().get_selected_nodes()
 	if selected.is_empty():
-		status_label.text = "Select an object first."
+		status_label.text = _tr("Select an object first.")
 		return
 	EditorInterface.inspect_object(selected[0])
 
 
 func _save_scene() -> void:
 	var result := EditorInterface.save_scene()
-	status_label.text = "Scene saved." if result == OK else "Save failed. Save the scene once from the editor first."
+	status_label.text = _tr("Scene saved.") if result == OK else "Save failed. Save the scene once from the editor first."
 
 
 func _run_main_scene() -> void:
 	EditorInterface.play_main_scene()
-	status_label.text = "Starting the main scene."
+	status_label.text = _tr("Starting the main scene.")
 
 
 func _add_node_with_undo(root: Node3D, node: Node, action_name: String) -> void:
@@ -193,9 +235,9 @@ func _undo_action() -> void:
 	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
 	if history != null and history.has_undo():
 		history.undo()
-		status_label.text = "Undid the last NEXUS action."
+		status_label.text = _tr("Undid the last NEXUS action.")
 	else:
-		status_label.text = "Nothing to undo."
+		status_label.text = _tr("Nothing to undo.")
 
 
 func _redo_action() -> void:
@@ -206,9 +248,9 @@ func _redo_action() -> void:
 	var history := manager.get_history_undo_redo(manager.get_object_history_id(root))
 	if history != null and history.has_redo():
 		history.redo()
-		status_label.text = "Redid the last NEXUS action."
+		status_label.text = _tr("Redid the last NEXUS action.")
 	else:
-		status_label.text = "Nothing to redo."
+		status_label.text = _tr("Nothing to redo.")
 
 
 func _run_plugin_smoke_test() -> void:
