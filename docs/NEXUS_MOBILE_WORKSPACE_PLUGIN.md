@@ -1,6 +1,6 @@
 # NEXUS Mobile Workspace Editor Plugin
 
-This addon is an early editor-side integration experiment for Godot 4.8.
+This addon is an early editor-side integration experiment for Godot 4.8. Its labels and dock direction follow the device/editor locale for Arabic RTL or English.
 
 ## What it does
 
