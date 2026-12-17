@@ -1,6 +1,6 @@
 # NEXUS ENGINE — Initial Architecture
 
-**Status:** proposed architecture; subject to upstream feasibility audit.
+**Status:** initial architecture baseline. Godot 4.8-stable is pinned; the Android editor source build is being validated.
 
 ## 1. High-level structure
 
