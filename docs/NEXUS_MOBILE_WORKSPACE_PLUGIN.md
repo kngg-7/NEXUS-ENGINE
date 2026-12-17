@@ -12,7 +12,7 @@ This Godot 4.8 editor addon provides large controls for common scene tasks. It i
 ## Optional AI assistant
 The dock includes an optional OpenAI-compatible chat endpoint. Configure the endpoint and model, then provide the API key through the process environment variable \`Q_AI_API_KEY\`.
 
-The key is read at request time and is not written to project files or editor settings. Requests include only the prompt and basic active-scene metadata (scene path, root name and type), not project files or source code. Responses appear in a review-only text area. Q does not execute generated code or modify scenes automatically. The user must review and apply suggestions.
+The key entered in the dock is kept in memory only and cleared when Q closes; it is not written to project files or editor settings. The field is password-masked. Requests include only the prompt and basic active-scene metadata (scene path, root name and type), not project files or source code. Responses appear in a review-only text area. Q does not execute generated code or modify scenes automatically. The user must review and apply suggestions.
 
 Without an API key, the assistant remains inactive and all other Q tools work. Providers must expose the OpenAI-compatible \`/chat/completions\` API.
 
