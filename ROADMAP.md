@@ -11,7 +11,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [ ] Build the pinned Godot 4.8 Android editor source and reproduce its Gradle APK packaging.
 - [ ] Validate the NEXUS-branded Android editor and stock export workflow on a real device.
 - [ ] Record the reproducible toolchain and license/dependency inventory.
-- [x] Establish initial CI checks for Python syntax, validator unit tests, and starter-project structure.
+- [x] Establish CI checks for Python syntax, validator unit tests, Godot imports, runtime smoke tests, generated 2D/3D project validation, and editor-plugin smoke tests.
 - [ ] Establish reproducible Godot source-build instructions and CI checks.
 - [ ] Define a small Android device test matrix.
 
@@ -21,7 +21,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 - [x] Create an initial mobile navigation shell prototype.
 - [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
-- [x] Add a 3D sandbox viewport with object creation, selection, orbit, pinch zoom, and axis-based transforms.
+- [x] Add a 3D sandbox viewport with object creation, selection, orbit, two-finger pan, pinch zoom, and axis-based transforms.
 - [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, and run actions.
 - [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
 - [ ] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source.
