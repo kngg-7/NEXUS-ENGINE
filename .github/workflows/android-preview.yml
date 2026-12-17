@@ -1,4 +1,4 @@
-name: Build NEXUS Android preview
+name: Build Q Android preview
 
 on:
   workflow_dispatch:
@@ -62,46 +62,46 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p "$GITHUB_WORKSPACE/build"
-          godot --headless --path examples/mobile_shell_prototype --export-debug "Android" "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
-          test -s "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
-          app_id="$(apkanalyzer manifest application-id "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk")"
-          test "$app_id" = "com.nexus.engine.preview"
-          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
+          godot --headless --path examples/mobile_shell_prototype --export-debug "Android" "$GITHUB_WORKSPACE/build/Q-Mobile-Shell-debug.apk"
+          test -s "$GITHUB_WORKSPACE/build/Q-Mobile-Shell-debug.apk"
+          app_id="$(apkanalyzer manifest application-id "$GITHUB_WORKSPACE/build/Q-Mobile-Shell-debug.apk")"
+          test "$app_id" = "com.q.engine.preview"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose "$GITHUB_WORKSPACE/build/Q-Mobile-Shell-debug.apk"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NEXUS-Mobile-Shell-debug
-          path: build/NEXUS-Mobile-Shell-debug.apk
+          name: Q-Mobile-Shell-debug
+          path: build/Q-Mobile-Shell-debug.apk
           if-no-files-found: error
           retention-days: 14
 
-      - name: Package NEXUS editor addon
+      - name: Package Q editor addon
         run: |
           mkdir -p build/addon/addons
           cp -R examples/mobile_shell_prototype/addons/nexus_mobile_workspace build/addon/addons/
-          cp docs/NEXUS_MOBILE_WORKSPACE_PLUGIN.md build/addon/README.md
-          (cd build/addon && zip -r ../NEXUS-Mobile-Workspace-addon.zip addons README.md)
+          cp docs/Q_MOBILE_WORKSPACE_PLUGIN.md build/addon/README.md
+          (cd build/addon && zip -r ../Q-Mobile-Workspace-addon.zip addons README.md)
 
-      - name: Upload NEXUS editor addon
+      - name: Upload Q editor addon
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NEXUS-Mobile-Workspace-addon
-          path: build/NEXUS-Mobile-Workspace-addon.zip
+          name: Q-Mobile-Workspace-addon
+          path: build/Q-Mobile-Workspace-addon.zip
           if-no-files-found: error
           retention-days: 14
 
-      - name: Package NEXUS 3D starter template
+      - name: Package Q 3D starter template
         run: |
           mkdir -p build/template/addons
           cp -R templates/nexus_3d_starter/. build/template/
           cp -R examples/mobile_shell_prototype/addons/nexus_mobile_workspace build/template/addons/
-          (cd build/template && zip -r ../NEXUS-3D-Starter-Template.zip .)
+          (cd build/template && zip -r ../Q-3D-Starter-Template.zip .)
 
-      - name: Upload NEXUS 3D starter template
+      - name: Upload Q 3D starter template
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NEXUS-3D-Starter-Template
-          path: build/NEXUS-3D-Starter-Template.zip
+          name: Q-3D-Starter-Template
+          path: build/Q-3D-Starter-Template.zip
           if-no-files-found: error
           retention-days: 14
