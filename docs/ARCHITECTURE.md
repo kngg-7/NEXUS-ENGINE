@@ -15,10 +15,10 @@ NEXUS is planned as a set of layers around a proven engine core:
 
 ## 2. Engine strategy
 
-Start by evaluating a stable Godot 4.x revision rather than writing a renderer, physics engine, scene system, and scripting runtime from zero. Pin the exact upstream commit only after checking:
+Use Godot 4.8-stable as the prototype candidate rather than writing a renderer, physics engine, scene system, and scripting runtime from zero. Resolve its full commit SHA before vendoring source. Evaluate the stock Android editor and the stable Godot Android Build Environment (GABE) before deciding how much custom Android integration is needed. Pin and record the exact upstream commit only after checking:
 
-- Android editor support and limitations.
-- Android export and template build requirements.
+- Android editor support and limitations, including 4.8 touch/orientation improvements.
+- Android export and template build requirements, including GABE/Gradle workflows.
 - Build toolchain and supported host operating systems.
 - Third-party dependency licenses.
 - What can be reused unchanged and what needs a separate mobile UI layer.
@@ -27,7 +27,7 @@ Keep upstream changes isolated and documented. Prefer plugins, modules, and thin
 
 ## 3. Mobile-first interaction
 
-The Android editor must be designed around touch:
+The NEXUS Android experience must be designed around touch. Godot 4.8 improves touch handling and portrait support, but the upstream Android editor still has documented limitations; NEXUS must validate the actual workflow rather than assume those improvements are sufficient:
 
 - Bottom-level navigation for primary workspaces.
 - A central viewport with touch orbit, pan, zoom, selection, and transform gestures.
