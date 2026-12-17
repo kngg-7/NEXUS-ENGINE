@@ -57,9 +57,9 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
-          mkdir -p build
-          godot --headless --path examples/mobile_shell_prototype --export-debug "Android" build/NEXUS-Mobile-Shell-debug.apk
-          test -s build/NEXUS-Mobile-Shell-debug.apk
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          godot --headless --path examples/mobile_shell_prototype --export-debug "Android" "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
+          test -s "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
