@@ -23,7 +23,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
 - [x] Add a 3D sandbox viewport with object creation, selection, orbit, two-finger pan, pinch zoom, and axis-based transforms.
 - [x] Add Arabic/English shell localization with RTL layout and locale-aware editor addon labels.
-- [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, run, and undo/redo actions.
+- [x] Add a Godot editor plugin with 2D/3D scene creation, 2D shapes, 3D objects/lights/cameras, inspect, save, run, and undo/redo actions.
 - [x] Add a NEXUS 3D starter template with the addon enabled and validate import/run in CI.
 - [x] Package the starter template and addon as separate downloadable workflow artifacts.
 - [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
