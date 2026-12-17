@@ -64,7 +64,7 @@ const AR_TRANSLATIONS := {
 	"Project created, but the main scene could not be written.": "تم إنشاء المشروع، لكن تعذّرت كتابة المشهد الرئيسي.",
 	"Created locally: ": "تم الإنشاء محلياً: ",
 	"Interface language": "لغة الواجهة",
-	"Choose the language used by Q.": "اختر لغة واجهة NEXUS.",
+	"Choose the language used by Q.": "اختر لغة واجهة Q.",
 	"Switch language": "تبديل اللغة",
 	"Arabic": "العربية",
 	"English": "الإنجليزية",
@@ -253,7 +253,7 @@ func _add_projects_page() -> void:
 			var project_path := root_path.path_join(entry)
 			if FileAccess.file_exists(project_path.path_join("project.godot")):
 				found_project = true
-				_add_card(entry, "Local Godot project", "Project details", _show_project_details.bind(project_path))
+				_add_card(entry, "Local game project", "Project details", _show_project_details.bind(project_path))
 	directory.list_dir_end()
 
 	if not found_project:
@@ -269,7 +269,7 @@ func _show_project_details(project_path: String) -> void:
 
 
 func _add_settings_page() -> void:
-	_add_heading("Settings", "Choose the language used by the NEXUS shell.")
+	_add_heading("Settings", "Choose the language used by Q.")
 	var language_name := "Arabic" if ui_language == "ar" else "English"
 	_add_card("Interface language", _tr("Current language: ") + _tr(language_name), "Switch language", _toggle_language)
 
@@ -664,7 +664,7 @@ func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> v
 	if project_file == null:
 		status_label.text = _tr("Could not write project.godot.")
 		return
-	project_file.store_string('; NEXUS starter project\nconfig_version=5\n\n[application]\nconfig/name="' + project_name + '"\nrun/main_scene="res://scenes/main.tscn"\n\n[rendering]\nrenderer/rendering_method="gl_compatibility"\nrenderer/rendering_method.mobile="gl_compatibility"\n')
+	project_file.store_string('; Q starter project\nconfig_version=5\n\n[application]\nconfig/name="' + project_name + '"\nrun/main_scene="res://scenes/main.tscn"\n\n[rendering]\nrenderer/rendering_method="gl_compatibility"\nrenderer/rendering_method.mobile="gl_compatibility"\n')
 	project_file.close()
 
 	var scene_file := FileAccess.open(scenes_path.path_join("main.tscn"), FileAccess.WRITE)
@@ -681,7 +681,7 @@ func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> v
 
 	var metadata_dir := absolute_path.path_join(".nexus")
 	if DirAccess.make_dir_recursive_absolute(metadata_dir) != OK:
-		status_label.text = _tr("Project created, but NEXUS metadata folder could not be created.")
+		status_label.text = _tr("Project created, but Q metadata folder could not be created.")
 		return
 	var metadata := {
 		"schema_version": 1,
@@ -694,7 +694,7 @@ func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> v
 	}
 	var metadata_file := FileAccess.open(metadata_dir.path_join("project.json"), FileAccess.WRITE)
 	if metadata_file == null:
-		status_label.text = _tr("Project created, but NEXUS metadata could not be written.")
+		status_label.text = _tr("Project created, but Q metadata could not be written.")
 		return
 	metadata_file.store_string(JSON.stringify(metadata, "\t") + "\n")
 	metadata_file.close()
