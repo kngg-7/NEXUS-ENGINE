@@ -53,6 +53,26 @@ class ValidateProjectTests(unittest.TestCase):
         )
         self.assertEqual(MODULE.validate(self.project), 0)
 
+    def test_valid_nexus_metadata_passes(self):
+        self.write_project()
+        metadata_dir = self.project / ".nexus"
+        metadata_dir.mkdir()
+        (metadata_dir / "project.json").write_text(
+            '{"schema_version":1,"project_id":"nexus-test","name":"Test","engine":"godot","template":"3d","created_utc":"2026-12-17T00:00:00Z","minimum_nexus_version":"0.1.0"}',
+            encoding="utf-8",
+        )
+        self.assertEqual(MODULE.validate(self.project), 0)
+
+    def test_invalid_nexus_metadata_fails(self):
+        self.write_project()
+        metadata_dir = self.project / ".nexus"
+        metadata_dir.mkdir()
+        (metadata_dir / "project.json").write_text(
+            '{"schema_version":9,"project_id":"","name":"Test","engine":"unknown","template":"4d"}',
+            encoding="utf-8",
+        )
+        self.assertEqual(MODULE.validate(self.project), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
