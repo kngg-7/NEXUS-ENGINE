@@ -11,12 +11,15 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [ ] Reproduce an unmodified Godot 4.8 Android editor source build.
 - [ ] Validate the stock Android editor + GABE export workflow on a real device.
 - [ ] Record the reproducible toolchain and license/dependency inventory.
-- [ ] Establish reproducible build instructions and CI checks.
+- [x] Establish initial CI checks for Python syntax, validator unit tests, and starter-project structure.
+- [ ] Establish reproducible Godot source-build instructions and CI checks.
 - [ ] Define a small Android device test matrix.
 
 **Exit criteria:** a reproducible upstream baseline build and a documented fork strategy.
 
 ## Phase 1 — Android editor proof of concept
+
+- [x] Create an initial mobile navigation shell prototype with local starter-project generation (UI-only prototype; not yet connected to the Godot editor/runtime).
 
 - [ ] Launch a NEXUS project browser on Android.
 - [ ] Open and save a small 3D sample project.
