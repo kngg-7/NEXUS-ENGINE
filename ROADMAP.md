@@ -54,7 +54,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Define asset provenance and redistribution policy.
 - [x] Add manifest validator for HTTPS source/license links, attribution, redistribution permission, SHA-256, safe paths, and GLB headers.
 - [ ] GLB/glTF import and export validation.
-- [ ] Blender background automation scripts.
+- [x] Author a Blender background GLB export helper that writes provenance and SHA-256 metadata (syntax checked; real Blender execution still pending).
+- [ ] Validate GLB export in a real Blender installation.
 - [ ] Texture/material conversion and compression presets.
 - [ ] Skeleton and animation import validation.
 - [ ] Asset provenance and license metadata.
