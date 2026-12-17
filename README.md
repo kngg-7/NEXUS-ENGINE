@@ -36,6 +36,7 @@ NEXUS ENGINE aims to let creators build, test, and export 2D and 3D games from A
 - `examples/blank_3d/` — minimal Godot 4.8-compatible 3D starter project.
 - `tools/validate_project.py` and `tools/validate_asset_manifest.py` — project structure and asset provenance/GLB checks.
 - `assets/manifest.json` — asset provenance registry; currently empty until licensed assets are verified.
+- `tools/blender/export_glb_with_manifest.py` — Blender background export helper that registers verified source/license metadata.
 - `tests/` — automated unit tests.
 - `.github/workflows/validate.yml` — headless Godot import, runtime smoke tests, and generated 2D/3D project validation.
 - `.github/workflows/android-preview.yml` — debug APK build, package/signature verification, and downloadable addon/template artifacts.
