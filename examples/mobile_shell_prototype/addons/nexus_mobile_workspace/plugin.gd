@@ -46,7 +46,7 @@ func _tr(value: String) -> String:
 
 
 func _enter_tree() -> void:
-	ui_language = "ar" if OS.get_locale_language().begins_with("ar") else "en"
+	ui_language = "ar" if OS.get_locale_language().begins_with("ar") or OS.get_cmdline_user_args().has("--smoke-arabic") else "en"
 	dock = VBoxContainer.new()
 	dock.layout_direction = Control.LAYOUT_DIRECTION_RTL if ui_language == "ar" else Control.LAYOUT_DIRECTION_LTR
 	dock.name = "NexusMobileWorkspace"
