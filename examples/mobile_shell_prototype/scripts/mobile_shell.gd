@@ -27,7 +27,13 @@ var touch_start := Vector2.ZERO
 
 func _ready() -> void:
 	_build_shell()
-	if OS.get_cmdline_user_args().has("--smoke-editor"):
+	var user_args := OS.get_cmdline_user_args()
+	if user_args.has("--smoke-create-projects"):
+		_create_demo_project("2d")
+		_create_demo_project("3d")
+		print("NEXUS_USER_DATA_DIR=", OS.get_user_data_dir())
+		get_tree().quit()
+	elif user_args.has("--smoke-editor"):
 		_show_page("editor")
 	else:
 		_show_page("home")
