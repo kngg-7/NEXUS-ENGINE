@@ -4,10 +4,27 @@ extends EditorPlugin
 var dock: VBoxContainer
 var status_label: Label
 var ui_language := "en"
+var ai_endpoint_input: LineEdit
+var ai_model_input: LineEdit
+var ai_prompt_input: TextEdit
+var ai_output: TextEdit
+var ai_request: HTTPRequest
 
 
 const AR_TRANSLATIONS := {
 	"Q WORKSPACE": "مساحة عمل Q",
+	"Optional AI Assistant": "مساعد ذكاء اصطناعي اختياري",
+	"OpenAI-compatible endpoint": "عنوان مزود متوافق مع OpenAI",
+	"Model": "النموذج",
+	"Prompt": "اكتب طلبك هنا...",
+	"Ask AI": "اسأل المساعد",
+	"Set Q_AI_API_KEY in the app environment. The key is never saved in the project.": "اضبط Q_AI_API_KEY في بيئة التشغيل. لا يُحفظ المفتاح داخل المشروع.",
+	"AI response received. Review it; Q never applies generated changes automatically.": "وصل الرد. راجعه؛ Q لا يطبق التغييرات تلقائياً.",
+	"Set Q_AI_API_KEY before using the assistant.": "اضبط Q_AI_API_KEY قبل استخدام المساعد.",
+	"Enter a prompt first.": "اكتب طلباً أولاً.",
+	"AI is busy.": "المساعد يعمل حالياً.",
+	"AI request sent.": "تم إرسال الطلب.",
+	"AI request failed: ": "فشل طلب المساعد: "
 	"Quick scene actions": "أدوات سريعة للمشهد",
 	"Create 3D Scene": "إنشاء مشهد 3D",
 	"Create 2D Scene": "إنشاء مشهد 2D",
@@ -79,6 +96,7 @@ func _enter_tree() -> void:
 	_add_action_button("Inspect Selection", _inspect_selection)
 	_add_action_button("Save Scene", _save_scene)
 	_add_action_button("Run Main Scene", _run_main_scene)
+	_add_ai_assistant()
 
 	status_label = Label.new()
 	status_label.text = _tr("Open a 3D scene to begin.")
@@ -93,6 +111,10 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	if ai_request != null:
+		ai_request.cancel_request()
+		ai_request.queue_free()
+		ai_request = null
 	if dock != null:
 		remove_control_from_docks(dock)
 		dock.queue_free()
@@ -108,6 +130,101 @@ func _add_action_button(caption: String, action: Callable) -> void:
 	dock.add_child(button)
 
 
+
+
+func _add_ai_assistant() -> void:
+	var separator := HSeparator.new()
+	dock.add_child(separator)
+	var heading := Label.new()
+	heading.text = _tr("Optional AI Assistant")
+	heading.add_theme_font_size_override("font_size", 16)
+	dock.add_child(heading)
+	ai_endpoint_input = LineEdit.new()
+	ai_endpoint_input.placeholder_text = _tr("OpenAI-compatible endpoint")
+	ai_endpoint_input.text = "https://api.openai.com/v1"
+	dock.add_child(ai_endpoint_input)
+	ai_model_input = LineEdit.new()
+	ai_model_input.placeholder_text = _tr("Model")
+	ai_model_input.text = "gpt-4.1-mini"
+	dock.add_child(ai_model_input)
+	ai_prompt_input = TextEdit.new()
+	ai_prompt_input.placeholder_text = _tr("Prompt")
+	ai_prompt_input.custom_minimum_size = Vector2(0, 100)
+	ai_prompt_input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	dock.add_child(ai_prompt_input)
+	var ask := Button.new()
+	ask.text = _tr("Ask AI")
+	ask.custom_minimum_size.y = 48
+	ask.pressed.connect(_ask_ai)
+	dock.add_child(ask)
+	var privacy := Label.new()
+	privacy.text = _tr("Set Q_AI_API_KEY in the app environment. The key is never saved in the project.")
+	privacy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dock.add_child(privacy)
+	ai_output = TextEdit.new()
+	ai_output.editable = false
+	ai_output.custom_minimum_size = Vector2(0, 180)
+	ai_output.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	dock.add_child(ai_output)
+	ai_request = HTTPRequest.new()
+	ai_request.timeout = 90.0
+	ai_request.request_completed.connect(_on_ai_request_completed)
+	add_child(ai_request)
+
+
+func _ask_ai() -> void:
+	if ai_request == null or ai_request.get_http_client_status() != HTTPClient.STATUS_DISCONNECTED:
+		status_label.text = _tr("AI is busy.")
+		return
+	var prompt := ai_prompt_input.text.strip_edges()
+	if prompt.is_empty():
+		status_label.text = _tr("Enter a prompt first.")
+		return
+	var api_key := OS.get_environment("Q_AI_API_KEY").strip_edges()
+	if api_key.is_empty():
+		status_label.text = _tr("Set Q_AI_API_KEY before using the assistant.")
+		return
+	var endpoint := ai_endpoint_input.text.strip_edges().trim_suffix("/")
+	var model := ai_model_input.text.strip_edges()
+	if endpoint.is_empty() or model.is_empty():
+		status_label.text = _tr("Select an AI endpoint and model.")
+		return
+	var scene_context := "No scene is currently open."
+	var root := EditorInterface.get_edited_scene_root()
+	if root != null:
+		scene_context = "Active scene: " + root.scene_file_path + "\nScene root: " + root.name + "\nRoot type: " + root.get_class()
+	var payload := {
+		"model": model,
+		"messages": [
+			{"role": "system", "content": "You are the optional Q game-development assistant. Give concise, accurate Godot 4 guidance and code. Never claim code was applied. Return suggestions only; the user must review and apply them."},
+			{"role": "user", "content": "Project context:\n" + scene_context + "\n\nRequest:\n" + prompt}
+		],
+		"temperature": 0.2
+	}
+	var headers := PackedStringArray(["Content-Type: application/json", "Authorization: Bearer " + api_key])
+	var error := ai_request.request(endpoint + "/chat/completions", headers, HTTPClient.METHOD_POST, JSON.stringify(payload))
+	if error != OK:
+		status_label.text = _tr("AI request failed: ") + str(error)
+		return
+	status_label.text = _tr("AI request sent.")
+
+
+func _on_ai_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result != HTTPRequest.RESULT_SUCCESS:
+		status_label.text = _tr("AI request failed: ") + str(result)
+		return
+	var parsed = JSON.parse_string(body.get_string_from_utf8())
+	if response_code < 200 or response_code >= 300:
+		status_label.text = _tr("AI request failed: ") + str(response_code)
+		ai_output.text = JSON.stringify(parsed, "\t") if parsed != null else body.get_string_from_utf8()
+		return
+	if not parsed is Dictionary or not parsed.has("choices") or parsed["choices"].is_empty():
+		status_label.text = _tr("AI request failed: invalid response")
+		ai_output.text = body.get_string_from_utf8()
+		return
+	var message = parsed["choices"][0].get("message", {})
+	ai_output.text = str(message.get("content", "No text returned."))
+	status_label.text = _tr("AI response received. Review it; Q never applies generated changes automatically.")
 
 
 func _create_3d_scene() -> void:
