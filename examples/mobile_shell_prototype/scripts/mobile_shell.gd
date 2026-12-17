@@ -441,7 +441,7 @@ func _make_editor_spacer() -> Control:
 	return spacer
 
 
-func _add_editor_button(parent: HBoxContainer, caption: String, action: Callable) -> void:
+func _add_editor_button(parent: BoxContainer, caption: String, action: Callable) -> void:
 	var button := Button.new()
 	button.text = _tr(caption)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
