@@ -34,6 +34,8 @@ jobs:
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit
       - name: Import NEXUS 3D starter template
         run: godot --headless --editor --path templates/nexus_3d_starter --quit
+      - name: Run NEXUS 3D starter template
+        run: godot --headless --path templates/nexus_3d_starter --quit-after 5
       - name: Run mobile shell smoke test
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5
       - name: Run scene editor sandbox smoke test
