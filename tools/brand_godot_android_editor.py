@@ -76,7 +76,7 @@ def main() -> int:
     colors_file = editor_res / "values/colors.xml"
     colors = colors_file.read_text(encoding="utf-8")
     if 'name="nexus_icon_background"' not in colors:
-        colors = colors.replace("</resources>", '    <color name="nexus_icon_background">#0B1220</color>\\n</resources>')
+        colors = colors.replace("</resources>", '    <color name="nexus_icon_background">#0B1220</color>\n</resources>')
         colors_file.write_text(colors, encoding="utf-8")
 
     print("Applied NEXUS Android editor package name, app label, and adaptive icon.")
