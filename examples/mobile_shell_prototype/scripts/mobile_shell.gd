@@ -68,7 +68,6 @@ const AR_TRANSLATIONS := {
 	"Switch language": "تبديل اللغة",
 	"Arabic": "العربية",
 	"English": "الإنجليزية",
-	"Choose the language used by Q.": "اختر لغة Q.",
 	"Current language: ": "اللغة الحالية: "
 }
 
