@@ -71,7 +71,6 @@ const AR_TRANSLATIONS := {
 	"Current language: ": "اللغة الحالية: ",
 	"Open project": "فتح المشروع",
 	"Open the saved project in Q's touch editor.": "افتح المشروع المحفوظ في محرر Q باللمس.",
-	"Back to projects": "العودة إلى المشاريع",
 	"Return to your local projects.": "ارجع إلى مشاريعك المحلية.",
 	"Save": "حفظ",
 	"Opened project: ": "تم فتح المشروع: ",
@@ -523,7 +522,7 @@ func _editor_load_project() -> void:
 		if not entry is Dictionary:
 			continue
 		_editor_add_cube()
-		var object := editor_objects.back()
+		var object: Node3D = editor_objects.back()
 		object.name = str(entry.get("name", object.name))
 		object.position = _json_to_vector3(entry.get("position", [0.0, 0.5, 0.0]), Vector3(0, 0.5, 0))
 		object.rotation_degrees = _json_to_vector3(entry.get("rotation", [0.0, 0.0, 0.0]), Vector3.ZERO)
