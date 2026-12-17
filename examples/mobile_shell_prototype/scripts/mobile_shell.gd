@@ -102,6 +102,8 @@ func _show_page(destination: String) -> void:
 			_add_home_page()
 		"projects":
 			_add_projects_page()
+		"project_details":
+			_add_text("Select a project from the Projects page.")
 		"assets":
 			_add_info_page("Asset Library", "GLB / glTF import, materials, textures, and license tracking will be added in the asset pipeline milestone.")
 		"settings":
@@ -119,9 +121,36 @@ func _add_home_page() -> void:
 
 
 func _add_projects_page() -> void:
-	_add_heading("Projects", "Your projects stay on this device unless you choose to sync them.")
-	_add_card("First 3D Project", "A minimal Godot-compatible project with a camera, light, and sample scene.", "Create another", _create_demo_project)
-	_add_text("Project browser and open/import actions are the next editor milestone.")
+	_add_heading("Projects", "Projects stored locally on this device.")
+	_add_card("New project", "Create a fresh Godot-compatible 3D starter project.", "Create project", _create_demo_project)
+
+	var root_path := "user://NEXUSProjects"
+	var directory := DirAccess.open(root_path)
+	if directory == null:
+		_add_text("No local projects yet. Create your first project above.")
+		return
+
+	var found_project := false
+	directory.list_dir_begin()
+	while true:
+		var entry := directory.get_next()
+		if entry.is_empty():
+			break
+		if directory.current_is_dir() and not entry.begins_with("."):
+			var project_path := root_path.path_join(entry)
+			if FileAccess.file_exists(project_path.path_join("project.godot")):
+				found_project = true
+				_add_card(entry, "Local Godot project", "Project details", _show_project_details.bind(project_path))
+	directory.list_dir_end()
+
+	if not found_project:
+		_add_text("No local projects yet. Create your first project above.")
+
+
+func _show_project_details(project_path: String) -> void:
+	_show_page("project_details")
+	_add_heading("Project details", project_path)
+	_add_card("Editor connection pending", "The project exists locally and has a project.godot file. Opening it in the integrated scene editor is not implemented yet.", "Back to projects", _show_page.bind("projects"))
 
 
 func _add_info_page(title_text: String, description: String) -> void:
