@@ -11,6 +11,7 @@ When the project is opened in the Godot editor, the **NEXUS Mobile Workspace** d
 - Add a camera.
 - Add a directional light.
 - Move selected 3D nodes along the X axis.
+- Undo and redo NEXUS scene actions through Godot's editor undo history.
 - Inspect the selected node.
 - Save the active scene.
 - Run the main scene.
@@ -22,7 +23,7 @@ Changes are made through Godot's editor APIs and mark the scene as modified.
 - It does not replace the Godot editor UI.
 - It does not provide a complete scene tree, transform gizmo, asset browser, or timeline.
 - It does not run as an editor inside the exported NEXUS Android preview APK.
-- It does not yet provide full undo/redo for its quick actions.
+- Undo/redo is wired for NEXUS add-node and move actions; more complex operations still need coverage.
 - It has not yet been manually validated on a physical Android device.
 
 ## Use
