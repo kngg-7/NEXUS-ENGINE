@@ -8,8 +8,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Record product requirements and non-goals.
 - [x] Audit Godot 4.8 Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
 - [x] Pin Godot 4.8-stable prototype baseline to `6b1d9928daae3867beddb1110a99468b4b09cf34`.
-- [ ] Reproduce an unmodified Godot 4.8 Android editor source build.
-- [ ] Validate the stock Android editor + GABE export workflow on a real device.
+- [ ] Build the pinned Godot 4.8 Android editor source and reproduce its Gradle APK packaging.
+- [ ] Validate the NEXUS-branded Android editor and stock export workflow on a real device.
 - [ ] Record the reproducible toolchain and license/dependency inventory.
 - [x] Establish initial CI checks for Python syntax, validator unit tests, and starter-project structure.
 - [ ] Establish reproducible Godot source-build instructions and CI checks.
@@ -23,9 +23,11 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Generate local 2D and 3D starter projects; validate both generated projects with Godot in CI.
 - [x] Add a 3D sandbox viewport with object creation, selection, orbit, pinch zoom, and axis-based transforms.
 - [x] Add a Godot editor plugin with quick scene creation, object/light/camera creation, inspect, save, and run actions.
-- [x] Build and upload a signed debug APK through GitHub Actions.
+- [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
+- [ ] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source.
 - [ ] Install the APK and validate the shell on a physical Android phone.
-- [ ] Connect the project browser to the real Godot editor workflow so users can open and edit generated projects inside NEXUS.
+- [ ] Integrate the NEXUS Mobile Workspace addon into a starter project template and test it inside the branded Android editor.
+- [ ] Verify project open/save, GLB import, run, and export on a physical Android phone.
 
 - [ ] Launch a NEXUS project browser on Android.
 - [ ] Open and save a small 3D sample project.
@@ -76,7 +78,8 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 
 ## Phase 6 — Build, export, and desktop companion
 
-- [x] Android debug export-template and APK build pipeline.
+- [x] Android debug export-template and standalone shell APK build pipeline.
+- [ ] NEXUS-branded Android editor source build and packaging.
 - [ ] Production release signing and AAB pipeline.
 - [ ] Windows and Linux companion workflow.
 - [ ] Project format compatibility and migration checks.
