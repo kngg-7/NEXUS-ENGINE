@@ -27,7 +27,7 @@ const AR_TRANSLATIONS := {
 	"Enter a prompt first.": "اكتب طلباً أولاً.",
 	"AI is busy.": "المساعد يعمل حالياً.",
 	"AI request sent.": "تم إرسال الطلب.",
-	"AI request failed: ": "فشل طلب المساعد: "
+	"AI request failed: ": "فشل طلب المساعد: ",
 	"Quick scene actions": "أدوات سريعة للمشهد",
 	"Create 3D Scene": "إنشاء مشهد 3D",
 	"Create 2D Scene": "إنشاء مشهد 2D",
