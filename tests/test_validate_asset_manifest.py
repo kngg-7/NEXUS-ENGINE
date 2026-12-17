@@ -1,11 +1,17 @@
 import hashlib
+import importlib.util
 import json
 import struct
 import tempfile
 import unittest
 from pathlib import Path
 
-from validate_asset_manifest import validate_manifest
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("validate_asset_manifest", ROOT / "tools" / "validate_asset_manifest.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(MODULE)
+validate_manifest = MODULE.validate_manifest
 
 
 class AssetManifestTests(unittest.TestCase):
