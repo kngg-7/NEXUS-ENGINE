@@ -11,7 +11,7 @@ Godot is open source under the MIT license and already has an Android editor. Ho
 
 ## Decision
 
-Use Godot 4.8 stable as the current upstream candidate for the NEXUS proof of concept.
+Use Godot 4.8-stable at commit `6b1d9928daae3867beddb1110a99468b4b09cf34` as the prototype baseline. This is a pinned reference, not yet a vendored or built engine source tree.
 
 NEXUS will:
 - Build a distinct phone-first Android editor experience.
@@ -21,7 +21,7 @@ NEXUS will:
 - Support a renderer compatibility strategy based on measured device capabilities.
 - Preserve Godot and third-party copyright/license notices.
 
-Do not pin a production upstream commit until an unmodified source build is reproduced and documented.
+Do not vendor or modify the upstream source until an unmodified source build is reproduced and documented.
 
 ## Consequences
 
