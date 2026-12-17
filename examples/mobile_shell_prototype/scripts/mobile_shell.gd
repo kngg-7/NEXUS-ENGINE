@@ -365,74 +365,55 @@ func _add_card(title_text: String, description: String, action_text: String, act
 
 
 func _add_editor_page() -> void:
-	_add_heading("Scene editor", "Sandbox prototype • Add cubes, select them, and change transforms.")
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 6)
-	page_body.add_child(actions)
-	_add_editor_button(actions, "Add cube", _editor_add_cube)
-	_add_editor_button(actions, "Delete", _editor_delete_selected)
-	_add_editor_button(actions, "Reset", _editor_reset_scene)
+	var screen_size := get_viewport_rect().size
+	var landscape := screen_size.x > screen_size.y
+	if not landscape:
+		_add_heading("Scene editor", "Touch-first workspace • 2D and 3D tools.")
+	var stage: BoxContainer = HBoxContainer.new() if landscape else VBoxContainer.new()
+	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage.add_theme_constant_override("separation", 10)
+	page_body.add_child(stage)
 
 	editor_viewport = SubViewport.new()
 	editor_viewport.size = Vector2i(900, 560)
 	editor_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	editor_viewport.own_world_3d = true
-
 	var viewport_container := SubViewportContainer.new()
-	viewport_container.custom_minimum_size = Vector2(0, 320)
 	viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	viewport_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	viewport_container.custom_minimum_size = Vector2(320, 360) if landscape else Vector2(0, maxf(360.0, screen_size.y * 0.42))
 	viewport_container.stretch = true
 	viewport_container.add_child(editor_viewport)
 	viewport_container.gui_input.connect(_on_editor_viewport_input)
-	page_body.add_child(viewport_container)
+	stage.add_child(viewport_container)
 
-	editor_scene_root = Node3D.new()
-	editor_scene_root.name = "EditorScene"
-	editor_viewport.add_child(editor_scene_root)
+	var controls_panel := PanelContainer.new()
+	controls_panel.custom_minimum_size = Vector2(230, 0) if landscape else Vector2(0, 0)
+	controls_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not landscape else Control.SIZE_SHRINK_END
+	stage.add_child(controls_panel)
+	var controls := VBoxContainer.new()
+	controls.add_theme_constant_override("separation", 7)
+	controls_panel.add_child(controls)
 
-	var environment := WorldEnvironment.new()
-	var environment_resource := Environment.new()
-	environment_resource.background_mode = Environment.BG_COLOR
-	environment_resource.background_color = Color("#17263A")
-	environment.environment = environment_resource
-	editor_scene_root.add_child(environment)
-
-	var floor := MeshInstance3D.new()
-	var floor_mesh := PlaneMesh.new()
-	floor_mesh.size = Vector2(14, 14)
-	floor.mesh = floor_mesh
-	floor.position.y = -0.08
-	var floor_material := StandardMaterial3D.new()
-	floor_material.albedo_color = Color("#26384D")
-	floor.material_override = floor_material
-	editor_scene_root.add_child(floor)
-
-	var light := DirectionalLight3D.new()
-	light.rotation_degrees = Vector3(-48, -28, 0)
-	light.shadow_enabled = true
-	editor_scene_root.add_child(light)
-
-	editor_camera_pivot = Node3D.new()
-	editor_scene_root.add_child(editor_camera_pivot)
-	editor_camera = Camera3D.new()
-	editor_camera.position = Vector3(0, 3.2, 8)
-	editor_camera.current = true
-	editor_camera_pivot.add_child(editor_camera)
-	editor_camera.look_at(Vector3(0, 0.4, 0), Vector3.UP)
+	_add_editor_button(controls, "Add cube", _editor_add_cube)
+	_add_editor_button(controls, "Delete", _editor_delete_selected)
+	_add_editor_button(controls, "Reset", _editor_reset_scene)
 
 	editor_selection_label = Label.new()
 	editor_selection_label.text = _tr("Selected: none")
 	editor_selection_label.add_theme_color_override("font_color", ACCENT)
-	page_body.add_child(editor_selection_label)
+	editor_selection_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	controls.add_child(editor_selection_label)
 
 	var modes := HBoxContainer.new()
-	page_body.add_child(modes)
+	controls.add_child(modes)
 	_add_editor_button(modes, "Move", _editor_set_mode.bind("move"))
 	_add_editor_button(modes, "Rotate", _editor_set_mode.bind("rotate"))
 	_add_editor_button(modes, "Scale", _editor_set_mode.bind("scale"))
 
 	var axes := HBoxContainer.new()
-	page_body.add_child(axes)
+	controls.add_child(axes)
 	_add_editor_button(axes, "X", _editor_set_axis.bind(0))
 	_add_editor_button(axes, "Y", _editor_set_axis.bind(1))
 	_add_editor_button(axes, "Z", _editor_set_axis.bind(2))
@@ -442,12 +423,22 @@ func _add_editor_page() -> void:
 	editor_slider.max_value = 5
 	editor_slider.step = 0.1
 	editor_slider.value = 0
-	editor_slider.custom_minimum_size.y = 42
+	editor_slider.custom_minimum_size.y = 38
 	editor_slider.value_changed.connect(_editor_apply_transform)
-	page_body.add_child(editor_slider)
+	controls.add_child(editor_slider)
 
-	_add_text("Touch: tap to select, one-finger drag to orbit, two-finger drag to pan, pinch to zoom. Use Move / Rotate / Scale and X / Y / Z to edit the selected object.")
+	if landscape:
+		_add_text("Tap an object to select it. Drag to orbit; pinch to zoom.")
+	else:
+		_add_text("Tap to select • Drag to orbit • Pinch to zoom. Choose Move, Rotate or Scale, then select X, Y or Z.")
+		controls.add_child(_make_editor_spacer())
 	_editor_reset_scene()
+
+
+func _make_editor_spacer() -> Control:
+	var spacer := Control.new()
+	spacer.custom_minimum_size.y = 4
+	return spacer
 
 
 func _add_editor_button(parent: HBoxContainer, caption: String, action: Callable) -> void:
