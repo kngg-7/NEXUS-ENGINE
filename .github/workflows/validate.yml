@@ -62,6 +62,8 @@ jobs:
         run: godot --headless --path examples/mobile_shell_prototype --quit-after 5 -- --smoke-editor --smoke-arabic
       - name: Test Q 3D editor plugin and undo/redo
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin --smoke-arabic
+      - name: Test optional Q AI assistant UI without network access
+        run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-ai-ui --smoke-arabic
       - name: Test Q 2D editor plugin
         run: godot --headless --editor --path examples/mobile_shell_prototype --quit-after 20 -- --smoke-plugin-2d --smoke-arabic
       - name: Test local 2D and 3D project creation
