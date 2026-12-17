@@ -324,6 +324,14 @@ func _run_plugin_2d_smoke_test() -> void:
 	if shape == null:
 		push_error("NEXUS plugin 2D smoke test failed to add a shape.")
 		get_tree().quit(1)
+		return
+	_undo_action()
+	var removed := root.get_node_or_null("NexusShape2D") == null
+	_redo_action()
+	var restored := root.get_node_or_null("NexusShape2D") is Polygon2D
+	if not removed or not restored:
+		push_error("NEXUS plugin 2D undo/redo smoke test failed.")
+		get_tree().quit(1)
 	else:
 		print("NEXUS_PLUGIN_2D_SMOKE_OK")
 		get_tree().quit(0)
