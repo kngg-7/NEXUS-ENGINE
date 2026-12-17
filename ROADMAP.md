@@ -8,7 +8,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Record product requirements and non-goals.
 - [x] Audit Godot 4.8 Android editor capabilities and license obligations (see `docs/GODOT_ANDROID_FEASIBILITY.md`).
 - [x] Pin Godot 4.8-stable prototype baseline to `6b1d9928daae3867beddb1110a99468b4b09cf34`.
-- [ ] Build the pinned Godot 4.8 Android editor source and reproduce its Gradle APK packaging.
+- [x] Build the pinned Godot 4.8 Android editor source and package a verified debug APK in GitHub Actions (run #50038106100).
 - [ ] Validate the NEXUS-branded Android editor and stock export workflow on a real device.
 - [ ] Record the reproducible toolchain and license/dependency inventory.
 - [x] Establish CI checks for Python syntax, validator unit tests, Godot imports, runtime smoke tests, generated 2D/3D project validation, and editor-plugin smoke tests.
@@ -28,7 +28,7 @@ This roadmap is staged to reduce risk. A milestone is complete only when its acc
 - [x] Add a NEXUS 3D starter template with the addon enabled and validate import/run in CI.
 - [x] Package the starter template and addon as separate downloadable workflow artifacts.
 - [x] Build and upload a signed debug APK for the standalone shell prototype through GitHub Actions.
-- [ ] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source.
+- [x] Build and upload the NEXUS-branded Godot Android Editor APK from pinned source (debug artifact; physical-device validation pending).
 - [ ] Install the APK and validate the shell on a physical Android phone.
 - [ ] Integrate the NEXUS Mobile Workspace addon into a starter project template and test it inside the branded Android editor.
 - [ ] Verify project open/save, GLB import, run, and export on a physical Android phone.
