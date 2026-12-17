@@ -1,0 +1,10 @@
+; NEXUS ENGINE starter project — Godot 4.8
+config_version=5
+
+[application]
+config/name="NEXUS Blank 3D"
+run/main_scene="res://scenes/main.tscn"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
