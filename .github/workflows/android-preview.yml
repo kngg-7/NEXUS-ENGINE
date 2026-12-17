@@ -60,6 +60,9 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/build"
           godot --headless --path examples/mobile_shell_prototype --export-debug "Android" "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
           test -s "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
+          app_id="$(apkanalyzer manifest application-id "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk")"
+          test "$app_id" = "com.nexus.engine.preview"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose "$GITHUB_WORKSPACE/build/NEXUS-Mobile-Shell-debug.apk"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
