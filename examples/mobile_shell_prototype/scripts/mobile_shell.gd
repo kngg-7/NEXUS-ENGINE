@@ -747,7 +747,23 @@ func _add_editor_button(parent: BoxContainer, caption: String, action: Callable)
 	var button := Button.new()
 	button.text = _tr(caption)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.custom_minimum_size.y = 44
+	button.custom_minimum_size = Vector2(0, 50)
+	button.add_theme_font_size_override("font_size", 16)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = PANEL_ALT
+	normal.set_corner_radius_all(10)
+	normal.content_margin_left = 10
+	normal.content_margin_right = 10
+	normal.content_margin_top = 8
+	normal.content_margin_bottom = 8
+	button.add_theme_stylebox_override("normal", normal)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("#29405B")
+	button.add_theme_stylebox_override("hover", hover)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("#315B69")
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_color_override("font_color", TEXT)
 	button.pressed.connect(action)
 	parent.add_child(button)
 
