@@ -613,7 +613,7 @@ func _editor_load_project() -> void:
 	for entry in entries:
 		if not entry is Dictionary:
 			continue
-		_editor_add_cube()
+		_editor_add_primitive(str(entry.get("primitive", "cube")))
 		var object: Node3D = editor_objects.back()
 		object.name = str(entry.get("name", object.name))
 		object.position = _json_to_vector3(entry.get("position", [0.0, 0.5, 0.0]), Vector3(0, 0.5, 0))
@@ -644,6 +644,7 @@ func _editor_save_project() -> void:
 			continue
 		objects.append({
 			"name": object.name,
+			"primitive": str(object.get_meta("q_primitive", "cube")),
 			"position": [object.position.x, object.position.y, object.position.z],
 			"rotation": [object.rotation_degrees.x, object.rotation_degrees.y, object.rotation_degrees.z],
 			"scale": [object.scale.x, object.scale.y, object.scale.z]
@@ -705,32 +706,53 @@ func _add_editor_button(parent: BoxContainer, caption: String, action: Callable)
 
 
 func _editor_add_cube() -> void:
+	_editor_add_primitive("cube")
+
+
+func _editor_add_sphere() -> void:
+	_editor_add_primitive("sphere")
+
+
+func _editor_add_cylinder() -> void:
+	_editor_add_primitive("cylinder")
+
+
+func _editor_add_primitive(kind: String) -> void:
 	if editor_scene_root == null:
 		return
 	editor_cube_count += 1
-	var cube_root := Node3D.new()
-	cube_root.name = "Cube" + str(editor_cube_count)
-	cube_root.position = Vector3(float((editor_cube_count - 1) % 3) - 1, 0.5, float((editor_cube_count - 1) / 3) * -1.5)
+	var object := Node3D.new()
+	object.name = kind.capitalize() + str(editor_cube_count)
+	object.position = Vector3(float((editor_cube_count - 1) % 3) - 1, 0.5, float((editor_cube_count - 1) / 3) * -1.5)
 	var body := StaticBody3D.new()
 	body.name = "Body"
 	var collision := CollisionShape3D.new()
-	var box_shape := BoxShape3D.new()
-	collision.shape = box_shape
-	body.add_child(collision)
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.name = "MeshInstance3D"
-	mesh_instance.mesh = BoxMesh.new()
+	match kind:
+		"sphere":
+			collision.shape = SphereShape3D.new()
+			mesh_instance.mesh = SphereMesh.new()
+		"cylinder":
+			collision.shape = CylinderShape3D.new()
+			mesh_instance.mesh = CylinderMesh.new()
+		_:
+			collision.shape = BoxShape3D.new()
+			mesh_instance.mesh = BoxMesh.new()
 	var material := StandardMaterial3D.new()
-	var base_color := Color("#4D8DCE") if editor_cube_count % 2 == 0 else Color("#D18B4B")
+	var palette := [Color("#4D8DCE"), Color("#D18B4B"), Color("#8C78D8"), Color("#55B99A")]
+	var base_color: Color = palette[(editor_cube_count - 1) % palette.size()]
 	material.albedo_color = base_color
 	mesh_instance.material_override = material
+	body.add_child(collision)
 	body.add_child(mesh_instance)
-	cube_root.add_child(body)
-	editor_scene_root.add_child(cube_root)
-	cube_root.set_meta("base_color", base_color)
-	editor_objects.append(cube_root)
-	_editor_select_object(cube_root)
-
+	object.add_child(body)
+	editor_scene_root.add_child(object)
+	object.set_meta("base_color", base_color)
+	object.set_meta("q_primitive", kind)
+	editor_objects.append(object)
+	_editor_select_object(object)
+	_editor_refresh_hierarchy()
 
 func _editor_select_object(object: Node3D) -> void:
 	if selected_object != null and is_instance_valid(selected_object):
