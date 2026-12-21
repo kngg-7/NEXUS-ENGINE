@@ -79,7 +79,6 @@ const AR_TRANSLATIONS := {
 	"Could not prepare the scenes folder.": "تعذّر تجهيز مجلد المشاهد.",
 	"Could not save the scene.": "تعذّر حفظ المشهد.",
 	"Hierarchy": "المشهد",
-	"Assets": "الأصول",
 	"Properties": "الخصائص",
 	"Scene tree": "شجرة المشهد",
 	"Add a primitive to the scene:": "أضف شكلاً إلى المشهد:",
@@ -87,13 +86,6 @@ const AR_TRANSLATIONS := {
 	"Sphere": "كرة",
 	"Cylinder": "أسطوانة",
 	"No object selected": "لم يتم تحديد عنصر",
-	"Projects": "المشاريع",
-	"Delete": "حذف",
-	"Reset": "إعادة ضبط",
-	"Save": "حفظ",
-	"Move": "تحريك",
-	"Rotate": "تدوير",
-	"Scale": "تحجيم"
 }
 
 
