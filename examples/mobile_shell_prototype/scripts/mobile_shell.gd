@@ -77,7 +77,23 @@ const AR_TRANSLATIONS := {
 	"Saved: ": "تم الحفظ: ",
 	"Create or open a project before saving.": "أنشئ مشروعاً أو افتحه قبل الحفظ.",
 	"Could not prepare the scenes folder.": "تعذّر تجهيز مجلد المشاهد.",
-	"Could not save the scene.": "تعذّر حفظ المشهد."
+	"Could not save the scene.": "تعذّر حفظ المشهد.",
+	"Hierarchy": "المشهد",
+	"Assets": "الأصول",
+	"Properties": "الخصائص",
+	"Scene tree": "شجرة المشهد",
+	"Add a primitive to the scene:": "أضف شكلاً إلى المشهد:",
+	"Cube": "مكعب",
+	"Sphere": "كرة",
+	"Cylinder": "أسطوانة",
+	"No object selected": "لم يتم تحديد عنصر",
+	"Projects": "المشاريع",
+	"Delete": "حذف",
+	"Reset": "إعادة ضبط",
+	"Save": "حفظ",
+	"Move": "تحريك",
+	"Rotate": "تدوير",
+	"Scale": "تحجيم"
 }
 
 
@@ -160,6 +176,9 @@ func _build_shell() -> void:
 	background.color = BG
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
+	var q_theme := Theme.new()
+	q_theme.default_font_size = 18
+	theme = q_theme
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -777,6 +796,8 @@ func _editor_select_object(object: Node3D) -> void:
 			selected_material.albedo_color = ACCENT
 	editor_selection_label.text = _tr("Selected: ") + selected_object.name
 	_editor_update_slider()
+	_editor_update_properties()
+	_editor_refresh_hierarchy()
 
 
 func _editor_select_at(screen_position: Vector2) -> void:
@@ -910,6 +931,8 @@ func _editor_delete_selected() -> void:
 	selected_object = null
 	editor_selection_label.text = _tr("Selected: none")
 	_editor_update_slider()
+	_editor_update_properties()
+	_editor_refresh_hierarchy()
 
 
 func _editor_reset_scene() -> void:
@@ -921,7 +944,9 @@ func _editor_reset_scene() -> void:
 	editor_objects.clear()
 	editor_cube_count = 0
 	selected_object = null
+	editor_object_types.clear()
 	_editor_add_cube()
+	_editor_refresh_hierarchy()
 
 
 func _create_demo_project(template: String = "3d", refresh_ui: bool = true) -> void:
