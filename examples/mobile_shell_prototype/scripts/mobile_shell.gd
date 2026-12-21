@@ -588,6 +588,33 @@ func _editor_create_world() -> void:
 	environment.ambient_light_energy = 0.8
 	world_environment.environment = environment
 	editor_viewport.add_child(world_environment)
+	var floor := MeshInstance3D.new()
+	floor.name = "EditorFloor"
+	var floor_mesh := PlaneMesh.new()
+	floor_mesh.size = Vector2(24, 24)
+	floor.mesh = floor_mesh
+	var floor_material := StandardMaterial3D.new()
+	floor_material.albedo_color = Color("#D5E1EC")
+	floor_material.roughness = 1.0
+	floor.material_override = floor_material
+	floor.position.y = -0.03
+	editor_viewport.add_child(floor)
+	var grid := MeshInstance3D.new()
+	grid.name = "EditorGrid"
+	var grid_mesh := ImmediateMesh.new()
+	grid_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	for step in range(-10, 11):
+		grid_mesh.surface_add_vertex(Vector3(float(step), 0.005, -10))
+		grid_mesh.surface_add_vertex(Vector3(float(step), 0.005, 10))
+		grid_mesh.surface_add_vertex(Vector3(-10, 0.005, float(step)))
+		grid_mesh.surface_add_vertex(Vector3(10, 0.005, float(step)))
+	grid_mesh.surface_end()
+	grid.mesh = grid_mesh
+	var grid_material := StandardMaterial3D.new()
+	grid_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	grid_material.albedo_color = Color("#8294A8")
+	grid.material_override = grid_material
+	editor_viewport.add_child(grid)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.light_energy = 1.2
@@ -595,7 +622,8 @@ func _editor_create_world() -> void:
 	editor_camera_pivot = Node3D.new()
 	editor_viewport.add_child(editor_camera_pivot)
 	editor_camera = Camera3D.new()
-	editor_camera.position = Vector3(0, 3.2, 7.5)
+	editor_camera.position = Vector3(0, 2.8, 6.2)
+	editor_camera.fov = 55.0
 	editor_camera_pivot.add_child(editor_camera)
 	editor_camera.look_at(Vector3.ZERO, Vector3.UP)
 	editor_camera.current = true
@@ -683,7 +711,7 @@ func _editor_write_runtime_scene(objects: Array[Dictionary]) -> bool:
 	scene_text += "[sub_resource type=\"CylinderMesh\" id=\"CylinderMesh_Q\"]\n\n"
 	scene_text += "[node name=\"Main\" type=\"Node3D\"]\n\n"
 	scene_text += "[node name=\"DirectionalLight3D\" type=\"DirectionalLight3D\" parent=\".\"]\nrotation_degrees = Vector3(-48, -32, 0)\nlight_energy = 1.2\n\n"
-	scene_text += "[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 3.2, 7.5)\nrotation_degrees = Vector3(-23, 0, 0)\ncurrent = true\n\n"
+	scene_text += "[node name=\"Camera3D\" type=\"Camera3D\" parent=\".\"]\nposition = Vector3(0, 2.8, 6.2)\nrotation_degrees = Vector3(-24, 0, 0)\ncurrent = true\n\n"
 	for entry in objects:
 		var node_name := str(entry.get("name", "Cube")).replace(" ", "_").replace("/", "_").replace("\\", "_").replace("\"", "")
 		var primitive := str(entry.get("primitive", "cube"))
